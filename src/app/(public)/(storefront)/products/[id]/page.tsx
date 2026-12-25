@@ -116,7 +116,7 @@ export default async function ProductDetailPage({
         {/* Image */}
         <div className="relative">
           <ProductImage
-            src={undefined}
+            src={(product as { imageUrl?: string }).imageUrl}
             alt={product.name}
             className="aspect-square w-full rounded-2xl border border-border"
           />

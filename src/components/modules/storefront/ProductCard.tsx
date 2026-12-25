@@ -1,5 +1,7 @@
 'use client';
 
+import { addToCart as addToServerCart } from '@/api/cart.api';
+import { getApiErrorMessage } from '@/lib/apiClient';
 import { useState } from 'react';
 import { Heart, RefreshCw as CompareIcon, Eye } from 'lucide-react';
 import { Link } from '@/components/ui/link';
@@ -31,6 +33,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const handleAddToCart = () => {
     if (!inStock) return;
     addToCart(product.id, 1);
+    addToServerCart(product.id, 1).catch((e) => toast.error(getApiErrorMessage(e)));
     toast.success(`${product.name} added to cart`, {
       description: `${formatMoney(product.priceBdt)}`,
     });
@@ -61,7 +64,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       )}
       <div className="relative aspect-[4/3] overflow-hidden rounded-t-[14px] border-b border-border bg-muted/60">
         <Link href={`/products/${product.id}`} className="absolute inset-0 z-10" aria-label={`View ${product.name}`}></Link>
-        <ProductImage src={undefined} alt={product.name} className="absolute inset-0 h-full w-full" />
+        <ProductImage src={(product as { imageUrl?: string }).imageUrl} alt={product.name} className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         <div className="absolute right-2 top-2 z-20 flex gap-1.5">
           <Button variant="secondary" size="icon" onClick={handleWishlist} aria-label="Wishlist" className="h-9 w-9 rounded-full border border-border/70 bg-background/90 shadow-sm backdrop-blur-sm hover:bg-background">

@@ -1,44 +1,73 @@
 'use client';
 
-import Link from 'next/link';
-import { useMarketStore } from '@/hooks/useMarketStore';
-import { Button } from '@/components/ui/button';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
+import { apiFetch, getApiErrorMessage } from '@/lib/apiClient';
 
-export default function CustomerCartPage() {
-  const { cart, removeFromCart, clearCart } = useMarketStore();
+// biome-ignore lint/suspicious/noExplicitAny: API response
+type Any = any;
+
+export default function CartPage() {
+  const router = useRouter();
+  const client = useQueryClient();
+  const cart = useQuery({ queryKey: ['cart'], queryFn: () => apiFetch<Any>('/api/v1/cart') });
+  const act = useMutation({
+    mutationFn: (v: { path: string; method: 'POST' | 'PATCH' | 'DELETE'; body?: object }) =>
+      apiFetch<Any>(v.path, { method: v.method, body: v.body ?? {} }),
+    onSuccess: async (d, v) => {
+      client.invalidateQueries();
+      if (v.method === 'POST' && (v.body as Any).paymentMethod === 'ONLINE_GATEWAY') {
+        try {
+          const pay = await apiFetch<Any>(`/api/v1/gateway/init/${d.data.id}`, { method: 'POST', body: {} });
+          window.location.assign(pay.data.url);
+        } catch (e) { toast.error(getApiErrorMessage(e)); router.push('/customer/orders'); }
+        return;
+      }
+      if (v.method === 'POST') { toast.success('Order placed'); router.push('/customer/orders'); }
+    },
+    onError: (e) => toast.error(getApiErrorMessage(e)),
+  });
+  const items: Any[] = cart.data?.data?.items ?? [];
+  const subtotal = items.reduce((s, i) => s + Number(i.product?.priceBdt ?? 0) * i.quantity, 0);
+  const set = (id: string, quantity: number) =>
+    act.mutate({ path: `/api/v1/cart/items/${id}`, method: quantity ? 'PATCH' : 'DELETE', body: { quantity } });
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Customer</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Cart</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">Your saved cart items.</p>
-      </div>
-
-      <div className="rounded-2xl border-2 border-border bg-card p-5 shadow-sm">
-        {cart.length === 0 ? (
-          <div className="py-10 text-center">
-            <p className="text-muted-foreground">Your cart is empty.</p>
-            <Link href="/shop" className="mt-4 inline-flex rounded-full bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground">Go to shop</Link>
+    <div className="max-w-2xl space-y-4">
+      <h1 className="text-2xl font-bold">Cart</h1>
+      {!items.length && <p className="text-muted-foreground">{cart.isLoading ? 'Loading…' : 'Your cart is empty.'}</p>}
+      {items.map((i) => (
+        <div key={i.productId} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
+          <div>
+            <p className="font-medium">{i.product?.name}</p>
+            <p className="text-sm text-muted-foreground">BDT {i.product?.priceBdt}</p>
           </div>
-        ) : (
-          <div className="space-y-4">
-            {cart.map((item) => (
-              <div key={item.productId} className="flex items-center justify-between gap-4 rounded-xl border border-border p-4">
-                <div>
-                  <p className="font-bold text-foreground">Product ID: {item.productId.slice(0, 8)}...</p>
-                  <p className="text-sm text-muted-foreground">Quantity: {item.quantity}</p>
-                </div>
-                <Button variant="outline" className="rounded-full border-2 font-bold" onClick={() => removeFromCart(item.productId)}>Remove</Button>
-              </div>
-            ))}
-            <div className="flex items-center justify-between border-t border-border pt-4">
-              <p className="text-sm font-medium text-muted-foreground">Items: <span className="font-bold text-foreground">{cart.reduce((s,i)=>s+i.quantity,0)}</span></p>
-              <Button variant="outline" className="rounded-full border-2 font-bold" onClick={clearCart}>Clear cart</Button>
-            </div>
+          <div className="flex items-center gap-3">
+            <button type="button" aria-label="Decrease quantity" className="size-8 rounded-md border border-border" onClick={() => set(i.productId, i.quantity - 1)}>−</button>
+            {i.quantity}
+            <button type="button" aria-label="Increase quantity" className="size-8 rounded-md border border-border" onClick={() => set(i.productId, i.quantity + 1)}>+</button>
           </div>
-        )}
-      </div>
+        </div>
+      ))}
+      {items.length > 0 && (
+        <form
+          className="space-y-3 rounded-xl border border-border bg-card p-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const shippingAddress = String(new FormData(e.currentTarget).get('address'));
+            act.mutate({ path: '/api/v1/orders', method: 'POST', body: { shippingAddress, paymentMethod: String(new FormData(e.currentTarget).get('method')) } });
+          }}
+        >
+          <p className="font-semibold">Subtotal: BDT {subtotal.toFixed(2)} (shipping is added per seller)</p>
+          <textarea name="address" required minLength={5} placeholder="Delivery address" aria-label="Delivery address" className="w-full rounded-lg border border-border bg-background p-3 text-sm" />
+          <select name="method" aria-label="Payment method" className="w-full rounded-lg border border-border bg-background p-2 text-sm">
+            <option value="COD">Cash on delivery</option>
+            <option value="ONLINE_GATEWAY">Pay online (SSLCommerz)</option>
+          </select>
+          <button type="submit" disabled={act.isPending} className="w-full rounded-lg bg-primary py-2.5 font-semibold text-primary-foreground">Place order</button>
+        </form>
+      )}
     </div>
   );
 }
