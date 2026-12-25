@@ -1,16 +1,7 @@
 'use client';
 
+import { ResourcePage } from '@/components/dashboard/resource-page';
+
 export default function Page() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Admin</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Customers</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">View and manage customers.</p>
-      </div>
-      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-sm">
-        <p className="text-sm font-medium text-muted-foreground">This section is connected to the dashboard shell. API data wiring can be expanded here.</p>
-      </div>
-    </div>
-  );
+  return <ResourcePage title="Customers" endpoint="/api/v1/users/customers" columns={[['Name', (r) => r.fullName],['Email', (r) => r.email],['Status', (r) => r.status]]} actions={[{ label: 'Deactivate', show: (r) => r.status === 'ACTIVE', path: (r) => `/api/v1/users/customers/${r.id}/status`, body: () => ({ status: 'SUSPENDED' }) }, { label: 'Activate', show: (r) => r.status !== 'ACTIVE', path: (r) => `/api/v1/users/customers/${r.id}/status`, body: () => ({ status: 'ACTIVE' }) }]} />;
 }

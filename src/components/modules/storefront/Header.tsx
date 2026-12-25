@@ -3,9 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
+import { useGetMe } from '@/hooks/auth.hook';
 import { useMarketStore } from '@/hooks/useMarketStore';
 import { useToast } from '@/components/ui/sonner';
-import { useGetMe } from '@/hooks/auth.hook';
 import { dashboardForRole } from '@/lib/roleGuard';
 import {
   Search,
@@ -28,8 +28,10 @@ export function Header({ className }: HeaderProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const pathname = usePathname();
-  const { cartCount, isLoggedIn, login, user } = useMarketStore();
+  const { cartCount } = useMarketStore();
   const { data: me } = useGetMe();
+  const isLoggedIn = Boolean(me);
+  const user = me ? { name: me.fullName } : null;
   const { toast } = useToast();
   const profileHref = dashboardForRole(me?.role);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') ?? '');
@@ -48,10 +50,7 @@ export function Header({ className }: HeaderProps) {
       toast.error('Please log in to view your cart', {
         action: {
           label: 'Log in',
-          onClick: () => {
-            login({ id: 'guest', email: 'guest@marketplace.local', name: 'Guest' });
-            router.replace('/customer/orders');
-          },
+          onClick: () => router.push('/login'),
         },
       });
       return;

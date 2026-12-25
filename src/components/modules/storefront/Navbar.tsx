@@ -72,6 +72,7 @@ export function Navbar({ className }: NavbarProps) {
               { label: 'Home', href: '/' },
               { label: 'Shop', href: '/shop' },
               { label: 'Vendors', href: '/vendors' },
+              { label: 'Vendors', href: '/vendors' },
               { label: 'About', href: '/about' },
               { label: 'Services', href: '/services' },
               { label: 'Contact', href: '/contact' },

@@ -1,63 +1,70 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
-import { getOrders } from '@/api/orders.api';
-import { formatMoney } from '@/lib/formatMoney';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { apiFetch, getApiErrorMessage } from '@/lib/apiClient';
 
-export default function CustomerOrdersPage() {
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['my-orders', { limit: 20 }],
-    queryFn: () => getOrders({ page: 1, limit: 20 }),
+// biome-ignore lint/suspicious/noExplicitAny: API response
+type Any = any;
+const STEPS = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED'];
+
+export default function OrdersPage() {
+  const client = useQueryClient();
+  const orders = useQuery({ queryKey: ['my-orders'], queryFn: () => apiFetch<Any>('/api/v1/orders') });
+  const returns = useQuery({ queryKey: ['my-returns'], queryFn: () => apiFetch<Any>('/api/v1/return-requests') });
+  const act = useMutation({
+    mutationFn: (v: { path: string; body: object }) => apiFetch(v.path, { method: 'POST', body: v.body }),
+    onSuccess: () => { toast.success('Request sent'); client.invalidateQueries(); },
+    onError: (e) => toast.error(getApiErrorMessage(e)),
   });
-  const rawOrders = data?.data ?? data;
-  const orders = Array.isArray(rawOrders)
-    ? rawOrders
-    : Array.isArray((rawOrders as any)?.data)
-      ? (rawOrders as any).data
-      : [];
+  const list: Any[] = orders.data?.data?.data ?? [];
 
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Customer</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">My Orders</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">All your orders from the marketplace API.</p>
-      </div>
-
-      <div className="rounded-2xl border-2 border-border bg-card shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-muted/40 text-left">
-              <tr>
-                <th className="px-5 py-3 font-bold">Order ID</th>
-                <th className="px-5 py-3 font-bold">Status</th>
-                <th className="px-5 py-3 font-bold">Payment</th>
-                <th className="px-5 py-3 font-bold">Total</th>
-                <th className="px-5 py-3 font-bold">Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <tr><td className="px-5 py-10 text-muted-foreground" colSpan={5}>Loading orders...</td></tr>
-              ) : error ? (
-                <tr><td className="px-5 py-10 text-destructive" colSpan={5}>Failed to load orders.</td></tr>
-              ) : orders.length === 0 ? (
-                <tr><td className="px-5 py-10 text-muted-foreground" colSpan={5}>No orders found.</td></tr>
-              ) : (
-                orders.map((order: any) => (
-                  <tr key={order.id} className="border-t border-border">
-                    <td className="px-5 py-3 font-semibold text-foreground">#{String(order.id).slice(0, 8)}</td>
-                    <td className="px-5 py-3"><span className="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">{order.status ?? 'PENDING'}</span></td>
-                    <td className="px-5 py-3 text-muted-foreground">{order.paymentStatus ?? '-'}</td>
-                    <td className="px-5 py-3 font-semibold">{formatMoney(Number(order.totalAmountBdt ?? order.totalAmount ?? 0))}</td>
-                    <td className="px-5 py-3 text-muted-foreground">{order.createdAt ? new Date(order.createdAt).toLocaleString() : '-'}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <div className="space-y-5">
+      <h1 className="text-2xl font-bold">My orders</h1>
+      <a href="/customer/become-seller" className="text-sm text-primary underline">Want to sell here? Apply as a seller</a>
+      {!list.length && <p className="text-muted-foreground">{orders.isLoading ? 'Loading…' : 'No orders yet.'}</p>}
+      {list.map((o) => (
+        <section key={o.id} className="space-y-4 rounded-xl border border-border bg-card p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-semibold">{o.orderNumber}, BDT {o.totalBdt}</p>
+            {o.status === 'PENDING' && o.sellerOrders.every((s: Any) => ['PENDING', 'CONFIRMED'].includes(s.status)) && (
+              <button type="button" className="text-sm text-destructive underline" onClick={() => act.mutate({ path: `/api/v1/orders/${o.id}/cancel`, body: {} })}>Cancel order</button>
+            )}
+          </div>
+          {o.sellerOrders.map((s: Any) => (
+            <div key={s.id} className="space-y-2 border-t border-border pt-3 text-sm">
+              <p className="font-medium">{s.seller?.businessName}: {s.status}</p>
+              <div className="flex gap-1" aria-hidden>
+                {STEPS.map((step, n) => <span key={step} className={`h-1.5 flex-1 rounded ${n <= STEPS.indexOf(s.status) ? 'bg-primary' : 'bg-muted'}`} />)}
+              </div>
+              {s.shipment && <p className="text-muted-foreground">{s.shipment.carrierName} {s.shipment.trackingReference} ({s.shipment.status})</p>}
+              {s.items.map((i: Any) => {
+                const request = returns.data?.data?.data?.find((r: Any) => r.orderItemId === i.id);
+                return (
+                  <div key={i.id} className="flex flex-wrap items-center justify-between gap-2">
+                    <span>{i.productNameSnapshot} × {i.quantity}</span>
+                    {request && <span>Return: {request.status}</span>}
+                    {!request && s.status === 'DELIVERED' && (
+                      <form
+                        className="flex gap-2"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const reason = String(new FormData(e.currentTarget).get('reason'));
+                          act.mutate({ path: '/api/v1/return-requests', body: { sellerOrderId: s.id, orderItemId: i.id, quantity: i.quantity, reason } });
+                        }}
+                      >
+                        <input name="reason" required minLength={5} placeholder="Why are you returning it?" aria-label="Return reason" className="rounded-md border border-border bg-background px-2 py-1" />
+                        <button type="submit" className="rounded-md border border-border px-3">Request return</button>
+                      </form>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </section>
+      ))}
     </div>
   );
 }

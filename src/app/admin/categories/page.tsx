@@ -1,16 +1,7 @@
 'use client';
 
+import { ResourcePage } from '@/components/dashboard/resource-page';
+
 export default function Page() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Admin</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Categories</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">Manage product categories.</p>
-      </div>
-      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-sm">
-        <p className="text-sm font-medium text-muted-foreground">This section is connected to the dashboard shell. API data wiring can be expanded here.</p>
-      </div>
-    </div>
-  );
+  return <ResourcePage title="Categories" endpoint="/api/v1/categories" edit={{ path: (r) => `/api/v1/categories/${r.id}`, fields: [{ name: 'name', label: 'Name' }], map: (v, r) => ({ name: v.name, slug: r.slug }) }} actions={[{ label: 'Deactivate', show: (r) => r.isActive, path: (r) => `/api/v1/categories/${r.id}`, body: (r) => ({ name: r.name, slug: r.slug, isActive: false }) }, { label: 'Activate', show: (r) => !r.isActive, path: (r) => `/api/v1/categories/${r.id}`, body: (r) => ({ name: r.name, slug: r.slug, isActive: true }) }]} columns={[['Name', (r) => r.name],['Active', (r) => r.isActive ? 'Yes' : 'No']]} create={{ label: 'Add category', path: '/api/v1/categories', fields: [{ name: 'name', label: 'Name' }], map: (v) => ({ ...v, slug: v.name.toLowerCase().replace(/\s+/g, '-') }) }} />;
 }
