@@ -1,16 +1,7 @@
 'use client';
 
+import { ResourcePage } from '@/components/dashboard/resource-page';
+
 export default function Page() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Vendor</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Inventory</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">Track stock and inventory movements.</p>
-      </div>
-      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-sm">
-        <p className="text-sm font-medium text-muted-foreground">This section is connected to the dashboard shell. API data wiring can be expanded here.</p>
-      </div>
-    </div>
-  );
+  return <ResourcePage title="Inventory" endpoint="/api/v1/inventory" edit={{ path: (r) => `/api/v1/inventory/${r.id}`, fields: [{ name: 'lowStockThreshold', label: 'Low-stock threshold' }], map: (v, r) => ({ productId: r.productId, physicalQuantity: r.physicalQuantity, lowStockThreshold: Number(v.lowStockThreshold) }) }} columns={[['Product', (r) => r.product?.name],['Physical', (r) => r.physicalQuantity],['Reserved', (r) => r.reservedQuantity],['Available', (r) => r.physicalQuantity - r.reservedQuantity],['Stock level', (r) => r.physicalQuantity - r.reservedQuantity <= r.lowStockThreshold ? 'Low' : 'OK']]} actions={[{ label: '+10', path: (r) => `/api/v1/inventory/${r.id}/adjust-stock`, body: () => ({ delta: 10 }) }, { label: '+1', path: (r) => `/api/v1/inventory/${r.id}/adjust-stock`, body: () => ({ delta: 1 }) }, { label: '-1', path: (r) => `/api/v1/inventory/${r.id}/adjust-stock`, body: () => ({ delta: -1 }) }]} />;
 }

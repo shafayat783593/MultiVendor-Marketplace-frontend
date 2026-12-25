@@ -1,16 +1,34 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
+import { apiFetch } from '@/lib/apiClient';
+
 export default function Page() {
+  const { data, isLoading } = useQuery({
+    queryKey: ['analytics', 'seller'],
+    queryFn: () => apiFetch<{ data: Record<string, unknown> }>('/api/v1/analytics/seller'),
+  });
+  const stats = Object.entries(data?.data ?? {}).filter(([, v]) => typeof v !== 'object');
+  const byStatus = Object.entries((data?.data?.orderStatusBreakdown ?? {}) as Record<string, number>);
+  const max = Math.max(1, ...byStatus.map(([, n]) => n));
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Vendor</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Analytics</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">Sales and performance analytics.</p>
-      </div>
-      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-sm">
-        <p className="text-sm font-medium text-muted-foreground">This section is connected to the dashboard shell. API data wiring can be expanded here.</p>
-      </div>
+      <h1 className="text-2xl font-bold tracking-tight">Sales analytics</h1>
+      {isLoading && <p>Loading…</p>}
+      <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map(([k, v]) => (
+          <div key={k} className="rounded-xl border border-border bg-card p-4">
+            <dt className="text-sm capitalize text-muted-foreground">{k.replace('Bdt', ' (BDT)').replace(/([A-Z])/g, ' $1')}</dt>
+            <dd className="mt-1 text-2xl font-bold">{String(v)}</dd>
+          </div>
+        ))}
+      </dl>
+      {byStatus.map(([name, n]) => (
+        <div key={name} className="text-sm">
+          <p>{name}: {n}</p>
+          <div className="h-2 rounded bg-primary" style={{ width: `${(n / max) * 100}%` }} />
+        </div>
+      ))}
     </div>
   );
 }

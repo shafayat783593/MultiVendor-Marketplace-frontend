@@ -1,16 +1,7 @@
 'use client';
 
+import { ResourcePage } from '@/components/dashboard/resource-page';
+
 export default function Page() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Vendor</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Products</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">Manage your product catalog.</p>
-      </div>
-      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-sm">
-        <p className="text-sm font-medium text-muted-foreground">This section is connected to the dashboard shell. API data wiring can be expanded here.</p>
-      </div>
-    </div>
-  );
+  return <ResourcePage title="Products" endpoint="/api/v1/products/mine" edit={{ path: (r) => `/api/v1/products/${r.id}`, fields: [{ name: 'imageUrl', label: 'Image', type: 'image', optional: true }, { name: 'name', label: 'Name' }, { name: 'priceBdt', label: 'Price (BDT)' }, { name: 'description', label: 'Description' }] }} columns={[['Name', (r) => r.name],['SKU', (r) => r.sku],['Price (BDT)', (r) => r.priceBdt],['Status', (r) => r.status]]} create={{ label: 'Add product', path: '/api/v1/products', fields: [{ name: 'imageUrl', label: 'Image', type: 'image', optional: true }, { name: 'name', label: 'Name' }, { name: 'sku', label: 'SKU' }, { name: 'priceBdt', label: 'Price (BDT)' }, { name: 'description', label: 'Description (10+ characters)' }, { name: 'categoryId', label: 'Category', from: '/api/v1/categories' }, { name: 'supplierId', label: 'Supplier', from: '/api/v1/suppliers', optional: true }], map: (v) => ({ ...v, slug: `${v.name}-${Date.now()}`.toLowerCase().replace(/\s+/g, '-'), status: 'ACTIVE' }) }} actions={[{ label: 'Deactivate', show: (r) => r.status === 'ACTIVE', path: (r) => `/api/v1/products/${r.id}`, body: () => ({ status: 'INACTIVE' }) }, { label: 'Activate', show: (r) => r.status !== 'ACTIVE', path: (r) => `/api/v1/products/${r.id}`, body: () => ({ status: 'ACTIVE' }) }]} />;
 }
