@@ -1,7 +1,1 @@
-'use client';
-
-import { ResourcePage } from '@/components/dashboard/resource-page';
-
-export default function Page() {
-  return <ResourcePage title="Products" endpoint="/api/v1/products/mine" edit={{ path: (r) => `/api/v1/products/${r.id}`, fields: [{ name: 'imageUrl', label: 'Image', type: 'image', optional: true }, { name: 'name', label: 'Name' }, { name: 'priceBdt', label: 'Price (BDT)' }, { name: 'description', label: 'Description' }] }} columns={[['Name', (r) => r.name],['SKU', (r) => r.sku],['Price (BDT)', (r) => r.priceBdt],['Status', (r) => r.status]]} create={{ label: 'Add product', path: '/api/v1/products', fields: [{ name: 'imageUrl', label: 'Image', type: 'image', optional: true }, { name: 'name', label: 'Name' }, { name: 'sku', label: 'SKU' }, { name: 'priceBdt', label: 'Price (BDT)' }, { name: 'description', label: 'Description (10+ characters)' }, { name: 'categoryId', label: 'Category', from: '/api/v1/categories' }, { name: 'supplierId', label: 'Supplier', from: '/api/v1/suppliers', optional: true }], map: (v) => ({ ...v, slug: `${v.name}-${Date.now()}`.toLowerCase().replace(/\s+/g, '-'), status: 'ACTIVE' }) }} actions={[{ label: 'Deactivate', show: (r) => r.status === 'ACTIVE', path: (r) => `/api/v1/products/${r.id}`, body: () => ({ status: 'INACTIVE' }) }, { label: 'Activate', show: (r) => r.status !== 'ACTIVE', path: (r) => `/api/v1/products/${r.id}`, body: () => ({ status: 'ACTIVE' }) }]} />;
-}
+export { VendorProducts as default } from '@/components/dashboard/products-table';
