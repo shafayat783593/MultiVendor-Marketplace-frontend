@@ -73,7 +73,7 @@ export function Header({ className }: HeaderProps) {
               <ShoppingCart className="h-5 w-5" aria-hidden="true" />
             </div>
             <span className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
-              Stream<span className="text-primary">.</span>
+              ZappMart<span className="text-primary">.</span>
             </span>
           </Link>
 

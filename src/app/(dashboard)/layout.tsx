@@ -74,7 +74,7 @@ export default function DashboardLayout({
         <main className="w-full flex-1 px-4 py-6 sm:px-6 sm:py-7">{children}</main>
         <footer className="px-4 pb-5 sm:px-6">
           <p className="text-[11px] text-muted-foreground">
-            Stream Electronics · Multi-vendor marketplace
+            ZappMart Electronics · Multi-vendor marketplace
           </p>
         </footer>
       </div>

@@ -9,7 +9,10 @@ import { StatusBadge } from '@/components/ui/badge';
 
 const breakdown = (value: Any) =>
   Array.isArray(value)
-    ? value.map((r) => ({ label: String(r.status), value: Number(r.count ?? r._count?._all ?? r._count ?? 0) }))
+    ? value.map((r) => ({
+        label: String(r.status),
+        value: Number(r.count ?? r._count?._all ?? r._count ?? 0),
+      }))
     : Object.entries(value ?? {}).map(([label, n]) => ({ label, value: Number(n) }));
 
 export function AdminOverview() {
@@ -17,12 +20,44 @@ export function AdminOverview() {
   return (
     <>
       <PageHeader title="Overview" description="Marketplace at a glance." />
-      <Stats loading={isPending} items={[['Total sales', formatMoney(data?.totalSalesBdt ?? 0), CircleDollarSign], ['Orders', data?.totalOrders, ClipboardList], ['Customers', data?.totalCustomers, Users], ['Vendors', data?.totalSellers, Store]]} />
+      <Stats
+        loading={isPending}
+        items={[
+          ['Total sales', formatMoney(data?.totalSalesBdt ?? 0), CircleDollarSign],
+          ['Orders', data?.totalOrders, ClipboardList],
+          ['Customers', data?.totalCustomers, Users],
+          ['Vendors', data?.totalSellers, Store],
+        ]}
+      />
       <div className="grid gap-4 lg:grid-cols-2">
-        <BarList title="Monthly sales" loading={isPending} format={formatMoney} rows={(data?.monthlySales ?? []).map((m: Any) => ({ label: m.month, value: Number(m.totalSalesBdt) }))} />
-        <BarList title="Orders by status" loading={isPending} rows={breakdown(data?.orderStatusBreakdown)} />
-        <BarList title="Sales by vendor" loading={isPending} format={formatMoney} rows={(data?.sellerBreakdown ?? []).map((s: Any) => ({ label: s.businessName, value: Number(s.totalSalesBdt) }))} />
-        <BarList title="Payments by status" loading={isPending} rows={breakdown(data?.paymentStatusBreakdown)} />
+        <BarList
+          title="Monthly sales"
+          loading={isPending}
+          format={formatMoney}
+          rows={(data?.monthlySales ?? []).map((m: Any) => ({
+            label: m.month,
+            value: Number(m.totalSalesBdt),
+          }))}
+        />
+        <BarList
+          title="Orders by status"
+          loading={isPending}
+          rows={breakdown(data?.orderStatusBreakdown)}
+        />
+        <BarList
+          title="Sales by vendor"
+          loading={isPending}
+          format={formatMoney}
+          rows={(data?.sellerBreakdown ?? []).map((s: Any) => ({
+            label: s.businessName,
+            value: Number(s.totalSalesBdt),
+          }))}
+        />
+        <BarList
+          title="Payments by status"
+          loading={isPending}
+          rows={breakdown(data?.paymentStatusBreakdown)}
+        />
       </div>
     </>
   );
@@ -33,8 +68,20 @@ export function VendorOverview() {
   return (
     <>
       <PageHeader title="Overview" description="How your store is doing." />
-      <Stats loading={isPending} items={[['Sales', formatMoney(data?.totalSalesBdt ?? 0), CircleDollarSign], ['Orders', data?.totalOrders, ClipboardList], ['Units sold', data?.totalQuantity, Package], ['Shipping', formatMoney(data?.totalShippingBdt ?? 0), Truck]]} />
-      <BarList title="Orders by status" loading={isPending} rows={breakdown(data?.orderStatusBreakdown)} />
+      <Stats
+        loading={isPending}
+        items={[
+          ['Sales', formatMoney(data?.totalSalesBdt ?? 0), CircleDollarSign],
+          ['Orders', data?.totalOrders, ClipboardList],
+          ['Units sold', data?.totalQuantity, Package],
+          ['Shipping', formatMoney(data?.totalShippingBdt ?? 0), Truck],
+        ]}
+      />
+      <BarList
+        title="Orders by status"
+        loading={isPending}
+        rows={breakdown(data?.orderStatusBreakdown)}
+      />
       <h2 className="font-semibold">Recent orders</h2>
       <DataTable
         loading={isPending}

@@ -16,10 +16,32 @@ function Admins() {
   return (
     <>
       <PageHeader title="Administrators">
-        <FormDialog title="Add admin" success="Admin created" trigger={<Button><Plus />Add admin</Button>} request={(v) => ({ path: '/users/admins', body: v })}>
-          <Field label="Full name"><Input name="fullName" required /></Field>
-          <Field label="Email"><Input name="email" type="email" required /></Field>
-          <Field label="Password"><Input name="password" type="password" required minLength={8} autoComplete="new-password" /></Field>
+        <FormDialog
+          title="Add admin"
+          success="Admin created"
+          trigger={
+            <Button>
+              <Plus />
+              Add admin
+            </Button>
+          }
+          request={(v) => ({ path: '/users/admins', body: v })}
+        >
+          <Field label="Full name">
+            <Input name="fullName" required />
+          </Field>
+          <Field label="Email">
+            <Input name="email" type="email" required />
+          </Field>
+          <Field label="Password">
+            <Input
+              name="password"
+              type="password"
+              required
+              minLength={8}
+              autoComplete="new-password"
+            />
+          </Field>
         </FormDialog>
       </PageHeader>
       <DataTable
@@ -30,7 +52,28 @@ function Admins() {
           { header: 'Name', cell: (u) => <b>{u.fullName}</b> },
           { header: 'Email', cell: (u) => u.email },
           { header: 'Status', cell: (u) => <StatusBadge status={u.status} /> },
-          { header: '', className: 'text-right', cell: (u) => <FormDialog destructive title="Remove admin access?" description={u.email} submit="Remove" trigger={<Button size="sm" variant="outline">Remove</Button>} request={() => ({ path: `/users/admins/${u.id}`, method: 'PATCH', body: { status: 'CUSTOMER' } })} /> },
+          {
+            header: '',
+            className: 'text-right',
+            cell: (u) => (
+              <FormDialog
+                destructive
+                title="Remove admin access?"
+                description={u.email}
+                submit="Remove"
+                trigger={
+                  <Button size="sm" variant="outline">
+                    Remove
+                  </Button>
+                }
+                request={() => ({
+                  path: `/users/admins/${u.id}`,
+                  method: 'PATCH',
+                  body: { status: 'CUSTOMER' },
+                })}
+              />
+            ),
+          },
         ]}
       />
     </>
@@ -38,5 +81,9 @@ function Admins() {
 }
 
 export default function Settings() {
-  return <RoleGuard roles={['SUPER_ADMIN']}><Admins /></RoleGuard>;
+  return (
+    <RoleGuard roles={['SUPER_ADMIN']}>
+      <Admins />
+    </RoleGuard>
+  );
 }

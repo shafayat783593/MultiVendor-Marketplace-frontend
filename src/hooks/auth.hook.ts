@@ -42,8 +42,8 @@ export function useLogout() {
     mutationFn: logoutRequest,
     onSuccess: () => {
       client.clear();
-      localStorage.removeItem('stream_user');
-      localStorage.removeItem('stream_cart');
+      localStorage.removeItem('ZappMart_user');
+      localStorage.removeItem('ZappMart_cart');
       window.location.replace('/login');
     },
     onError: (error) => toast.error(getApiErrorMessage(error, 'Could not log out. Try again.')),

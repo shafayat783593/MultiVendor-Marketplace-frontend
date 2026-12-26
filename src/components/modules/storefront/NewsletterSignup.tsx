@@ -55,7 +55,7 @@ export function NewsletterSignup({ className }: NewsletterSignupProps) {
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                Join the Stream Club
+                Join the ZappMart Club
               </h2>
               <p className="mt-3 text-accent-foreground/90">
                 Get early access to new arrivals, flash sales and tech tips.

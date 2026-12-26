@@ -2,9 +2,9 @@
 
 import { createContext, useContext, useCallback, useMemo, useEffect, useState } from 'react';
 
-const CART_KEY = 'stream_cart';
-const WISHLIST_KEY = 'stream_wishlist';
-const COMPARE_KEY = 'stream_compare';
+const CART_KEY = 'ZappMart_cart';
+const WISHLIST_KEY = 'ZappMart_wishlist';
+const COMPARE_KEY = 'ZappMart_compare';
 
 interface CartItem {
   productId: string;
@@ -50,7 +50,7 @@ export function MarketStoreProvider({ children }: { children: React.ReactNode })
       if (rawWish) setWishlist(new Set(JSON.parse(rawWish)));
       const rawComp = localStorage.getItem(COMPARE_KEY);
       if (rawComp) setCompare(new Set(JSON.parse(rawComp)));
-      const rawUser = localStorage.getItem('stream_user');
+      const rawUser = localStorage.getItem('ZappMart_user');
       if (rawUser) setUser(JSON.parse(rawUser));
     } catch {
       // ignore parse errors
@@ -129,12 +129,12 @@ export function MarketStoreProvider({ children }: { children: React.ReactNode })
 
   const login = useCallback((u: { id: string; email: string; name: string }) => {
     setUser(u);
-    persist('stream_user', u);
+    persist('ZappMart_user', u);
   }, [persist]);
 
   const logout = useCallback(() => {
     setUser(null);
-    localStorage.removeItem('stream_user');
+    localStorage.removeItem('ZappMart_user');
   }, []);
 
   const value = useMemo(() => ({

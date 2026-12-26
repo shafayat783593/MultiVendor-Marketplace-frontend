@@ -19,7 +19,7 @@ function getEnv(): Env {
     NEXT_PUBLIC_API_URL:
       process.env.NEXT_PUBLIC_API_URL ??
       (typeof window === 'undefined' ? '/api/v1' : ''),
-    NEXT_PUBLIC_STORE_NAME: process.env.NEXT_PUBLIC_STORE_NAME ?? 'Stream Electronics',
+    NEXT_PUBLIC_STORE_NAME: process.env.NEXT_PUBLIC_STORE_NAME ?? 'ZappMart Electronics',
     NEXT_PUBLIC_ACCENT_COLOR: process.env.NEXT_PUBLIC_ACCENT_COLOR ?? '#2563EB',
     COOKIE_DOMAIN: process.env.COOKIE_DOMAIN ?? 'localhost',
     FRONTEND_URL: process.env.FRONTEND_URL ?? 'http://localhost:3000',

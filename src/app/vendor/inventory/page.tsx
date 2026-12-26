@@ -20,19 +20,76 @@ export default function Inventory() {
         rows={data?.data}
         searchText={(i) => `${i.product?.name} ${i.product?.sku}`}
         columns={[
-          { header: 'Product', cell: (i) => <><b>{i.product?.name}</b><p className="text-xs text-muted-foreground">{i.product?.sku}</p></> },
+          {
+            header: 'Product',
+            cell: (i) => (
+              <>
+                <b>{i.product?.name}</b>
+                <p className="text-xs text-muted-foreground">{i.product?.sku}</p>
+              </>
+            ),
+          },
           { header: 'Physical', cell: (i) => i.physicalQuantity },
           { header: 'Reserved', cell: (i) => i.reservedQuantity },
           { header: 'Available', cell: (i) => <b>{i.physicalQuantity - i.reservedQuantity}</b> },
-          { header: 'Level', cell: (i) => (i.physicalQuantity - i.reservedQuantity <= i.lowStockThreshold ? <Badge tone="warning">Low stock</Badge> : <Badge tone="success">OK</Badge>) },
           {
-            header: '', className: 'text-right whitespace-nowrap', cell: (i) => (
+            header: 'Level',
+            cell: (i) =>
+              i.physicalQuantity - i.reservedQuantity <= i.lowStockThreshold ? (
+                <Badge tone="warning">Low stock</Badge>
+              ) : (
+                <Badge tone="success">OK</Badge>
+              ),
+          },
+          {
+            header: '',
+            className: 'text-right whitespace-nowrap',
+            cell: (i) => (
               <div className="flex justify-end gap-2">
-                <FormDialog title="Adjust stock" description={i.product?.name} trigger={<Button size="sm" variant="outline">Adjust</Button>} request={(v) => ({ path: `/inventory/${i.id}/adjust-stock`, method: 'PATCH', body: { delta: Number(v.delta) } })}>
-                  <Field label="Change" hint="Use a negative number to remove stock"><Input name="delta" type="number" required /></Field>
+                <FormDialog
+                  title="Adjust stock"
+                  description={i.product?.name}
+                  trigger={
+                    <Button size="sm" variant="outline">
+                      Adjust
+                    </Button>
+                  }
+                  request={(v) => ({
+                    path: `/inventory/${i.id}/adjust-stock`,
+                    method: 'PATCH',
+                    body: { delta: Number(v.delta) },
+                  })}
+                >
+                  <Field label="Change" hint="Use a negative number to remove stock">
+                    <Input name="delta" type="number" required />
+                  </Field>
                 </FormDialog>
-                <FormDialog title="Low stock alert" description={i.product?.name} trigger={<Button size="sm" variant="ghost">Alert level</Button>} request={(v) => ({ path: `/inventory/${i.id}`, method: 'PATCH', body: { productId: i.productId, lowStockThreshold: Number(v.lowStockThreshold) } })}>
-                  <Field label="Alert at or below"><Input name="lowStockThreshold" type="number" min={0} required defaultValue={i.lowStockThreshold} /></Field>
+                <FormDialog
+                  title="Low stock alert"
+                  description={i.product?.name}
+                  trigger={
+                    <Button size="sm" variant="ghost">
+                      Alert level
+                    </Button>
+                  }
+                  request={(v) => ({
+                    path: `/inventory/${i.id}`,
+                    method: 'PATCH',
+                    body: {
+                      productId: i.productId,
+                      lowStockThreshold: Number(v.lowStockThreshold),
+                    },
+                  })}
+                >
+                  <Field label="Alert at or below">
+                    <Input
+                      name="lowStockThreshold"
+                      type="number"
+                      min={0}
+                      required
+                      defaultValue={i.lowStockThreshold}
+                    />
+                  </Field>
                 </FormDialog>
               </div>
             ),

@@ -9,14 +9,43 @@ const tones = {
   brand: 'bg-accent text-accent-foreground',
 };
 
-export function Badge({ tone = 'neutral', className, ...props }: React.ComponentProps<'span'> & { tone?: keyof typeof tones }) {
-  return <span className={cn('inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium', tones[tone], className)} {...props} />;
+export function Badge({
+  tone = 'neutral',
+  className,
+  ...props
+}: React.ComponentProps<'span'> & { tone?: keyof typeof tones }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium',
+        tones[tone],
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 const toneFor: Record<string, keyof typeof tones> = {
-  ACTIVE: 'success', APPROVED: 'success', PAID: 'success', DELIVERED: 'success', FULFILLED: 'success', COMPLETED: 'success',
-  PENDING: 'warning', REQUESTED: 'warning', PROCESSING: 'brand', CONFIRMED: 'brand', SHIPPED: 'brand', IN_TRANSIT: 'brand', RECEIVED: 'brand',
-  REJECTED: 'danger', SUSPENDED: 'danger', CANCELLED: 'danger', FAILED: 'danger', EXPIRED: 'danger', LOW: 'danger',
+  ACTIVE: 'success',
+  APPROVED: 'success',
+  PAID: 'success',
+  DELIVERED: 'success',
+  FULFILLED: 'success',
+  COMPLETED: 'success',
+  PENDING: 'warning',
+  REQUESTED: 'warning',
+  PROCESSING: 'brand',
+  CONFIRMED: 'brand',
+  SHIPPED: 'brand',
+  IN_TRANSIT: 'brand',
+  RECEIVED: 'brand',
+  REJECTED: 'danger',
+  SUSPENDED: 'danger',
+  CANCELLED: 'danger',
+  FAILED: 'danger',
+  EXPIRED: 'danger',
+  LOW: 'danger',
 };
 
 export function StatusBadge({ status }: { status?: string | null }) {

@@ -3,13 +3,7 @@ import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 /** Shown when an authenticated user lacks the required role. */
-export default function AccessDenied({
-  role,
-  required,
-}: {
-  role?: string;
-  required?: string[];
-}) {
+export default function AccessDenied({ role, required }: { role?: string; required?: string[] }) {
   return (
     <div className="flex min-h-svh w-full flex-col items-center justify-center gap-4 bg-background px-4 text-center">
       <span className="grid size-14 place-items-center rounded-2xl bg-destructive/10 text-destructive">
@@ -20,8 +14,8 @@ export default function AccessDenied({
         <p className="max-w-sm text-sm text-muted-foreground">
           {role ? (
             <>
-              Your account (<span className="font-medium capitalize">{role}</span>) does not
-              have permission to view this page.
+              Your account (<span className="font-medium capitalize">{role}</span>) does not have
+              permission to view this page.
             </>
           ) : (
             'Your account does not have permission to view this page.'
