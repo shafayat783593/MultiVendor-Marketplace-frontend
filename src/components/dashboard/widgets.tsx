@@ -2,7 +2,9 @@
 
 import type { LucideIcon } from 'lucide-react';
 import CountUp from '@/components/react-bits/CountUp';
+import { statusLabel } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { NativeSelect } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export function PageHeader({
@@ -22,6 +24,33 @@ export function PageHeader({
       </div>
       {children}
     </div>
+  );
+}
+
+/** Table filter; an empty value means every status. */
+export function StatusFilter({
+  value,
+  onChange,
+  options,
+}: {
+  value: string;
+  onChange: (value: string) => void;
+  options: string[];
+}) {
+  return (
+    <NativeSelect
+      aria-label="Filter by status"
+      className="w-44"
+      value={value}
+      onChange={(e) => onChange(e.target.value)}
+    >
+      <option value="">Any status</option>
+      {options.map((s) => (
+        <option key={s} value={s}>
+          {statusLabel(s)}
+        </option>
+      ))}
+    </NativeSelect>
   );
 }
 
@@ -64,11 +93,13 @@ export function BarList({
   title,
   rows,
   loading,
+  error,
   format = String,
 }: {
   title: string;
   rows: { label: string; value: number }[];
   loading?: boolean;
+  error?: boolean;
   format?: (v: number) => string;
 }) {
   const max = Math.max(1, ...rows.map((r) => r.value));
@@ -79,9 +110,13 @@ export function BarList({
       </CardHeader>
       <CardContent className="space-y-3">
         {loading && [1, 2, 3].map((n) => <Skeleton key={n} className="h-8" />)}
-        {!loading && !rows.length && <p className="text-sm text-muted-foreground">No data yet.</p>}
-        {rows.map((r) => (
-          <div key={r.label}>
+        {!loading && !rows.length && (
+          <p className="text-sm text-muted-foreground">
+            {error ? 'Could not load data. Please refresh.' : 'No data yet.'}
+          </p>
+        )}
+        {rows.map((r, i) => (
+          <div key={`${r.label}-${i}`}>
             <div className="mb-1 flex justify-between gap-3 text-sm">
               <span className="truncate">{r.label}</span>
               <b>{format(r.value)}</b>
