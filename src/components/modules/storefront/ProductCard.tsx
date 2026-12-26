@@ -12,7 +12,7 @@ import { RatingStars } from './RatingStars';
 import { formatMoney } from '@/lib/formatMoney';
 import { cn } from '@/lib/utils';
 import { useMarketStore } from '@/hooks/useMarketStore';
-import { useToast } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 import type { Product } from '@/api/types/catalog';
 
 interface ProductCardProps {
@@ -22,7 +22,6 @@ interface ProductCardProps {
 
 export function ProductCard({ product, className }: ProductCardProps) {
   const { addToCart, toggleWishlist, isInWishlist, toggleCompare, isInCompare } = useMarketStore();
-  const { toast } = useToast();
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(isInWishlist(product.id));
   const [isCompared, setIsCompared] = useState(isInCompare(product.id));

@@ -24,7 +24,7 @@ export function ChatWidget() {
         body: JSON.stringify({ question, sessionId: session.current }),
       });
       if (!res.ok || !res.body) throw new Error();
-      const reader = res.body.pipeThrough(new TextDecoderZappMart()).getReader();
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let text = '';
       for (let part = await reader.read(); !part.done; part = await reader.read()) {
         text += part.value;
