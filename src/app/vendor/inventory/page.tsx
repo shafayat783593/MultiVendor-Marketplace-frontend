@@ -1,16 +1,44 @@
 'use client';
 
-export default function Page() {
+import { DataTable } from '@/components/dashboard/data-table';
+import { FormDialog } from '@/components/dashboard/form-dialog';
+import { PageHeader } from '@/components/dashboard/widgets';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Field } from '@/components/ui/label';
+import { type Page, useData } from '@/lib/api';
+
+export default function Inventory() {
+  const { data, isPending, isError } = useData<Page>('/inventory', { limit: 100 });
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Vendor</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Inventory</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">Track stock and inventory movements.</p>
-      </div>
-      <div className="rounded-2xl border-2 border-border bg-card p-6 shadow-sm">
-        <p className="text-sm font-medium text-muted-foreground">This section is connected to the dashboard shell. API data wiring can be expanded here.</p>
-      </div>
-    </div>
+    <>
+      <PageHeader title="Inventory" description="Stock on hand and low stock alerts." />
+      <DataTable
+        loading={isPending}
+        error={isError}
+        rows={data?.data}
+        searchText={(i) => `${i.product?.name} ${i.product?.sku}`}
+        columns={[
+          { header: 'Product', cell: (i) => <><b>{i.product?.name}</b><p className="text-xs text-muted-foreground">{i.product?.sku}</p></> },
+          { header: 'Physical', cell: (i) => i.physicalQuantity },
+          { header: 'Reserved', cell: (i) => i.reservedQuantity },
+          { header: 'Available', cell: (i) => <b>{i.physicalQuantity - i.reservedQuantity}</b> },
+          { header: 'Level', cell: (i) => (i.physicalQuantity - i.reservedQuantity <= i.lowStockThreshold ? <Badge tone="warning">Low stock</Badge> : <Badge tone="success">OK</Badge>) },
+          {
+            header: '', className: 'text-right whitespace-nowrap', cell: (i) => (
+              <div className="flex justify-end gap-2">
+                <FormDialog title="Adjust stock" description={i.product?.name} trigger={<Button size="sm" variant="outline">Adjust</Button>} request={(v) => ({ path: `/inventory/${i.id}/adjust-stock`, method: 'PATCH', body: { delta: Number(v.delta) } })}>
+                  <Field label="Change" hint="Use a negative number to remove stock"><Input name="delta" type="number" required /></Field>
+                </FormDialog>
+                <FormDialog title="Low stock alert" description={i.product?.name} trigger={<Button size="sm" variant="ghost">Alert level</Button>} request={(v) => ({ path: `/inventory/${i.id}`, method: 'PATCH', body: { productId: i.productId, lowStockThreshold: Number(v.lowStockThreshold) } })}>
+                  <Field label="Alert at or below"><Input name="lowStockThreshold" type="number" min={0} required defaultValue={i.lowStockThreshold} /></Field>
+                </FormDialog>
+              </div>
+            ),
+          },
+        ]}
+      />
+    </>
   );
 }

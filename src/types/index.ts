@@ -77,22 +77,26 @@ export interface Category {
 }
 
 export interface Product {
-    id: string;
-    sellerId: string;
-    categoryId: string;
-    supplierId: string | null;
-    name: string;
-    slug: string;
-    description: string;
-    sku: string;
-    priceBdt: number;
-    status: string;
-    createdAt: string;
-    updatedAt: string;
-    availableStock: number;
-    seller?: SellerSummary | null;
-    category?: Category | null;
-    inventory?: Inventory | null;
+  id: string;
+  sellerId: string;
+  categoryId: string;
+  supplierId: string | null;
+  name: string;
+  slug: string;
+  description: string;
+  sku: string;
+  priceBdt: number;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  compareAtPriceBdt?: number | string | null;
+  imageUrl?: string | null;
+  rating?: number;
+  reviewCount?: number;
+  availableStock?: number;
+  seller?: SellerSummary | null;
+  category?: Category | null;
+  inventory?: Inventory | null;
 }
 
 export interface Inventory {

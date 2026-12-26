@@ -1,13 +1,6 @@
-import { cn } from "cn"
+import type * as React from 'react';
+import { cn } from '@/lib/utils';
 
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("animate-pulse rounded-xl bg-muted", className)}
-      {...props}
-    />
-  )
+export function Skeleton({ className, ...props }: React.ComponentProps<'div'>) {
+  return <div aria-hidden className={cn('animate-pulse rounded-md bg-foreground/8', className)} {...props} />;
 }
-
-export { Skeleton }

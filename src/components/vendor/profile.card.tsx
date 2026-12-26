@@ -214,7 +214,7 @@ export function VendorProfileCard({ className }: { className?: string }) {
                                 {profile.businessName}
                             </CardTitle>
                             <Badge
-                                variant={statusInfo.variant}
+                                // variant={statusInfo.variant}
                                 className={[
                                     "gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold uppercase tracking-[0.12em]",
                                     statusInfo.badgeClass,

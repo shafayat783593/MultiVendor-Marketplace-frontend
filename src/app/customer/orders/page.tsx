@@ -1,63 +1,90 @@
 'use client';
 
-import { useQuery } from '@tanstack/react-query';
-import { getOrders } from '@/api/orders.api';
-import { formatMoney } from '@/lib/formatMoney';
+import Link from 'next/link';
+import { FormDialog } from '@/components/dashboard/form-dialog';
+import { PayButtons } from '@/components/dashboard/pay-buttons';
+import { PageHeader } from '@/components/dashboard/widgets';
+import { StatusBadge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input, Textarea } from '@/components/ui/input';
+import { Field } from '@/components/ui/label';
+import { Skeleton } from '@/components/ui/skeleton';
+import { type Any, type Page, useData } from '@/lib/api';
+import { formatDate, formatMoney } from '@/lib/formatMoney';
 
-export default function CustomerOrdersPage() {
-  const { data, isLoading, error } = useQuery({
-    queryKey: ['my-orders', { limit: 20 }],
-    queryFn: () => getOrders({ page: 1, limit: 20 }),
-  });
-  const rawOrders = data?.data ?? data;
-  const orders = Array.isArray(rawOrders)
-    ? rawOrders
-    : Array.isArray((rawOrders as any)?.data)
-      ? (rawOrders as any).data
-      : [];
+const STEPS = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED'];
 
+function Progress({ status }: { status: string }) {
+  const at = STEPS.indexOf(status);
+  if (at < 0) return null;
   return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Customer</p>
-        <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">My Orders</h1>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">All your orders from the marketplace API.</p>
-      </div>
+    <ol className="grid grid-cols-5 gap-1" aria-label={`Status: ${status}`}>
+      {STEPS.map((s, i) => (
+        <li key={s}>
+          <div className={`h-1.5 rounded-full ${i <= at ? 'bg-primary' : 'bg-muted'}`} />
+          <span className={`hidden text-[10px] sm:block ${i <= at ? 'font-medium' : 'text-muted-foreground'}`}>{s.toLowerCase()}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
-      <div className="rounded-2xl border-2 border-border bg-card shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[720px] text-sm">
-            <thead className="bg-muted/40 text-left">
-              <tr>
-                <th className="px-5 py-3 font-bold">Order ID</th>
-                <th className="px-5 py-3 font-bold">Status</th>
-                <th className="px-5 py-3 font-bold">Payment</th>
-                <th className="px-5 py-3 font-bold">Total</th>
-                <th className="px-5 py-3 font-bold">Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              {isLoading ? (
-                <tr><td className="px-5 py-10 text-muted-foreground" colSpan={5}>Loading orders...</td></tr>
-              ) : error ? (
-                <tr><td className="px-5 py-10 text-destructive" colSpan={5}>Failed to load orders.</td></tr>
-              ) : orders.length === 0 ? (
-                <tr><td className="px-5 py-10 text-muted-foreground" colSpan={5}>No orders found.</td></tr>
-              ) : (
-                orders.map((order: any) => (
-                  <tr key={order.id} className="border-t border-border">
-                    <td className="px-5 py-3 font-semibold text-foreground">#{String(order.id).slice(0, 8)}</td>
-                    <td className="px-5 py-3"><span className="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-xs font-bold text-primary">{order.status ?? 'PENDING'}</span></td>
-                    <td className="px-5 py-3 text-muted-foreground">{order.paymentStatus ?? '-'}</td>
-                    <td className="px-5 py-3 font-semibold">{formatMoney(Number(order.totalAmountBdt ?? order.totalAmount ?? 0))}</td>
-                    <td className="px-5 py-3 text-muted-foreground">{order.createdAt ? new Date(order.createdAt).toLocaleString() : '-'}</td>
-                  </tr>
-                ))
+export default function Orders() {
+  const { data, isPending, isError } = useData<Page>('/orders', { limit: 100 });
+  const returns = useData<Page>('/return-requests', { limit: 100 });
+  return (
+    <>
+      <PageHeader title="My orders" />
+      {isPending && [1, 2, 3].map((n) => <Skeleton key={n} className="h-48 rounded-2xl" />)}
+      {isError && <p className="text-sm text-destructive">Could not load orders.</p>}
+      {data?.data.length === 0 && <Card className="space-y-3 p-10 text-center"><p className="text-muted-foreground">No orders yet.</p><Button asChild><Link href="/shop">Browse products</Link></Button></Card>}
+      {data?.data.map((o) => {
+        const unpaid = o.paymentMethod === 'ONLINE_GATEWAY' && o.paymentStatus !== 'PAID' && o.status !== 'CANCELLED';
+        const cancellable = o.status !== 'CANCELLED' && o.sellerOrders?.every((s: Any) => s.status === 'PENDING' || s.status === 'CONFIRMED');
+        return (
+          <Card key={o.id} className="overflow-hidden">
+            <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/40 p-4">
+              <div><p className="font-semibold">{o.orderNumber}</p><p className="text-xs text-muted-foreground">{formatDate(o.createdAt)} · {o.paymentMethod === 'COD' ? 'Cash on delivery' : 'Online'}</p></div>
+              <StatusBadge status={o.status} />
+              <StatusBadge status={o.paymentStatus} />
+              <p className="ml-auto text-lg font-bold">{formatMoney(o.totalBdt)}</p>
+            </div>
+            <div className="space-y-5 p-4">
+              {o.sellerOrders?.map((s: Any) => (
+                <div key={s.id} className="space-y-3">
+                  <p className="text-sm font-semibold">{s.seller?.businessName}</p>
+                  <Progress status={s.status} />
+                  {s.shipment && <p className="text-xs text-muted-foreground">{s.shipment.carrierName} · tracking {s.shipment.trackingReference}</p>}
+                  {s.items?.map((i: Any) => {
+                    const request = returns.data?.data.find((r) => r.orderItemId === i.id);
+                    return (
+                      <div key={i.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <Link href={`/products/${i.productId}`} className="hover:text-primary">{i.productNameSnapshot} × {i.quantity}</Link>
+                        <span className="flex items-center gap-2">
+                          {formatMoney(i.lineTotalBdt)}
+                          {request ? <StatusBadge status={request.status} /> : s.status === 'DELIVERED' && (
+                            <FormDialog title="Request a return" description={i.productNameSnapshot} submit="Send request" success="Return requested" trigger={<Button size="sm" variant="ghost">Return</Button>} request={(v) => ({ path: '/return-requests', body: { sellerOrderId: s.id, orderItemId: i.id, quantity: Number(v.quantity), reason: v.reason } })}>
+                              <Field label="Quantity"><Input name="quantity" type="number" min={1} max={i.quantity} defaultValue={1} required /></Field>
+                              <Field label="Reason"><Textarea name="reason" minLength={5} required rows={3} /></Field>
+                            </FormDialog>
+                          )}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+              {(unpaid || cancellable) && (
+                <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+                  {unpaid && <PayButtons orderId={o.id} />}
+                  {cancellable && <FormDialog destructive title="Cancel this order?" description={o.orderNumber} submit="Cancel order" success="Order cancelled" trigger={<Button size="sm" variant="outline">Cancel order</Button>} request={() => ({ path: `/orders/${o.id}/cancel` })} />}
+                </div>
               )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+            </div>
+          </Card>
+        );
+      })}
+    </>
   );
 }
