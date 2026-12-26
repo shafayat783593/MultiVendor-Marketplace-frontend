@@ -4,6 +4,10 @@ import { Toaster } from '@/components/ui/sonner';
 import { MarketStoreProvider } from '@/hooks/useMarketStore';
 import { QueryProvider } from '@/components/providers/query-provider';
 import '@/app/globals.css';
+import { Figtree } from "next/font/google";
+import { cn } from "@/lib/utils";
+
+const figtree = Figtree({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: 'Stream Electronics | Bangladesh\'s Trusted Electronics Marketplace',
@@ -21,7 +25,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+    <html lang="en" className={cn("scroll-smooth", "font-sans", figtree.variable)} suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>

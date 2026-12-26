@@ -9,57 +9,57 @@
 
 /** Standard backend response envelope: { success, statusCode, message, data, meta? } */
 export interface ApiResponse<T> {
-  success: boolean;
-  statusCode: number;
-  message: string;
-  data: T;
-  meta?: ApiMeta;
+    success: boolean;
+    statusCode: number;
+    message: string;
+    data: T;
+    meta?: ApiMeta;
 }
 
 export interface ApiMeta {
-  page: number;
-  limit: number;
-  total: number;
-  totalPages: number;
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
 }
 
 export interface ApiErrorBody {
-  success: false;
-  statusCode: number;
-  name?: string;
-  message: string;
-  error?: unknown;
-  stack?: string;
+    success: false;
+    statusCode: number;
+    name?: string;
+    message: string;
+    error?: unknown;
+    stack?: string;
 }
 
 // ============================================================================
 // Auth & Users
 // ============================================================================
 
-export type UserRole = 'CUSTOMER' | 'VENDOR' | 'ADMIN' | 'SUPER_ADMIN';
-export type UserStatus = 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
+export type UserRole = "CUSTOMER" | "VENDOR" | "ADMIN" | "SUPER_ADMIN";
+export type UserStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED";
 
 export interface User {
-  id: string;
-  email: string;
-  fullName: string;
-  phone: string | null;
-  role: UserRole;
-  status: UserStatus;
-  createdAt: string;
-  updatedAt: string;
+    id: string;
+    email: string;
+    fullName: string;
+    phone: string | null;
+    role: UserRole;
+    status: UserStatus;
+    createdAt: string;
+    updatedAt: string;
 }
 
 export interface LoginRequest {
-  email: string;
-  password: string;
+    email: string;
+    password: string;
 }
 
 export interface RegisterRequest {
-  email: string;
-  password: string;
-  fullName: string;
-  phone?: string;
+    email: string;
+    password: string;
+    fullName: string;
+    phone?: string;
 }
 
 // ============================================================================
@@ -67,47 +67,47 @@ export interface RegisterRequest {
 // ============================================================================
 
 export interface Category {
-  id: string;
-  name: string;
-  slug: string;
-  parentId: string | null;
-  isActive: boolean;
-  createdAt: string;
-  updatedAt: string;
+    id: string;
+    name: string;
+    slug: string;
+    parentId: string | null;
+    isActive: boolean;
+    createdAt: string;
+    updatedAt: string;
 }
 
 export interface Product {
-  id: string;
-  sellerId: string;
-  categoryId: string;
-  supplierId: string | null;
-  name: string;
-  slug: string;
-  description: string;
-  sku: string;
-  priceBdt: number;
-  status: string;
-  createdAt: string;
-  updatedAt: string;
-  availableStock: number;
-  seller?: SellerSummary | null;
-  category?: Category | null;
-  inventory?: Inventory | null;
+    id: string;
+    sellerId: string;
+    categoryId: string;
+    supplierId: string | null;
+    name: string;
+    slug: string;
+    description: string;
+    sku: string;
+    priceBdt: number;
+    status: string;
+    createdAt: string;
+    updatedAt: string;
+    availableStock: number;
+    seller?: SellerSummary | null;
+    category?: Category | null;
+    inventory?: Inventory | null;
 }
 
 export interface Inventory {
-  id: string;
-  productId: string;
-  physicalQuantity: number;
-  reservedQuantity: number;
-  lowStockThreshold: number;
-  updatedAt: string;
+    id: string;
+    productId: string;
+    physicalQuantity: number;
+    reservedQuantity: number;
+    lowStockThreshold: number;
+    updatedAt: string;
 }
 
 export interface SellerSummary {
-  id: string;
-  businessName: string;
-  status: string;
+    id: string;
+    businessName: string;
+    status: string;
 }
 
 // ============================================================================
@@ -115,19 +115,19 @@ export interface SellerSummary {
 // ============================================================================
 
 export interface CartItem {
-  id: string;
-  cartId: string;
-  productId: string;
-  quantity: number;
-  product?: Product;
+    id: string;
+    cartId: string;
+    productId: string;
+    quantity: number;
+    product?: Product;
 }
 
 export interface Cart {
-  id: string;
-  userId: string;
-  items: CartItem[];
-  createdAt: string;
-  updatedAt: string;
+    id: string;
+    userId: string;
+    items: CartItem[];
+    createdAt: string;
+    updatedAt: string;
 }
 
 // ============================================================================
@@ -135,50 +135,99 @@ export interface Cart {
 // ============================================================================
 
 export type OrderStatus =
-  | 'PENDING'
-  | 'PARTIALLY_FULFILLED'
-  | 'FULFILLED'
-  | 'CANCELLED'
-  | 'EXPIRED';
+    | "PENDING"
+    | "PARTIALLY_FULFILLED"
+    | "FULFILLED"
+    | "CANCELLED"
+    | "EXPIRED";
 
 export type SellerOrderStatus =
-  | 'PENDING'
-  | 'CONFIRMED'
-  | 'PROCESSING'
-  | 'SHIPPED'
-  | 'DELIVERED'
-  | 'CANCELLED';
+    | "PENDING"
+    | "CONFIRMED"
+    | "PROCESSING"
+    | "SHIPPED"
+    | "DELIVERED"
+    | "CANCELLED";
 
-export type PaymentMethod = 'COD' | 'ONLINE_GATEWAY';
-export type PaymentStatus = 'PENDING' | 'PAID' | 'FAILED' | 'EXPIRED';
+export type PaymentMethod = "COD" | "ONLINE_GATEWAY";
+export type PaymentStatus = "PENDING" | "PAID" | "FAILED" | "EXPIRED";
 
 export interface Order {
-  id: string;
-  orderNumber: string;
-  customerId: string;
-  currency: string;
-  subtotalBdt: number;
-  shippingTotalBdt: number;
-  totalBdt: number;
-  paymentMethod: PaymentMethod;
-  paymentStatus: PaymentStatus;
-  status: OrderStatus;
-  shippingAddress: string;
-  expiresAt?: string | null;
-  createdAt: string;
-  updatedAt: string;
-  sellerOrders?: SellerOrder[];
+    id: string;
+    orderNumber: string;
+    customerId: string;
+    currency: string;
+    subtotalBdt: number;
+    shippingTotalBdt: number;
+    totalBdt: number;
+    paymentMethod: PaymentMethod;
+    paymentStatus: PaymentStatus;
+    status: OrderStatus;
+    shippingAddress: string;
+    expiresAt?: string | null;
+    createdAt: string;
+    updatedAt: string;
+    sellerOrders?: SellerOrder[];
 }
 
 export interface SellerOrder {
-  id: string;
-  orderId: string;
-  sellerId: string;
-  subtotalBdt: number;
-  shippingFeeBdt: number;
-  totalBdt: number;
-  status: SellerOrderStatus;
-  deliveredAt?: string | null;
-  createdAt: string;
-  updatedAt: string;
+    id: string;
+    orderId: string;
+    sellerId: string;
+    subtotalBdt: number;
+    shippingFeeBdt: number;
+    totalBdt: number;
+    status: SellerOrderStatus;
+    deliveredAt?: string | null;
+    createdAt: string;
+    updatedAt: string;
+}
+
+// ============================================================================
+// Vendors and Products
+// ============================================================================
+
+export interface VendorUserSummary {
+    id: string;
+    email: string;
+    fullName?: string | null;
+    phone?: string | null;
+    role?: string | null;
+    status?: string | null;
+}
+
+export interface VendorProfileData {
+    id: string;
+    userId: string;
+    businessName: string;
+    tradeLicenseNo: string | null;
+    phone: string | null;
+    email: string;
+    address: string | null;
+    status: VendorStatus;
+    reviewedById?: string | null;
+    reviewedAt?: string | null;
+    rejectionReason?: string | null;
+    createdAt?: string;
+    updatedAt?: string;
+    user?: VendorUserSummary | null;
+    products?: VendorProductSummary[];
+}
+
+export type VendorStatus = "PENDING" | "APPROVED" | "REJECTED" | "SUSPENDED";
+
+export interface VendorProductSummary {
+    id: string;
+    name: string;
+    sku?: string | null;
+    priceBdt?: string | number | null;
+    status?: string | null;
+}
+
+export interface UpdateVendorProfilePayload {
+    businessName: string;
+    tradeLicenseNo: string | null;
+    phone: string | null;
+    email: string;
+    address: string | null;
 }
