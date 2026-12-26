@@ -17,9 +17,23 @@ export default function Customers() {
       <PageHeader title="Customers">
         {pages > 1 && (
           <div className="flex items-center gap-2 text-sm">
-            <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => setPage(page - 1)}>Newer</Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              Newer
+            </Button>
             {page} / {pages}
-            <Button size="sm" variant="outline" disabled={page >= pages} onClick={() => setPage(page + 1)}>Older</Button>
+            <Button
+              size="sm"
+              variant="outline"
+              disabled={page >= pages}
+              onClick={() => setPage(page + 1)}
+            >
+              Older
+            </Button>
           </div>
         )}
       </PageHeader>
@@ -33,10 +47,29 @@ export default function Customers() {
           { header: 'Email', cell: (u) => u.email },
           { header: 'Status', cell: (u) => <StatusBadge status={u.status} /> },
           {
-            header: '', className: 'text-right', cell: (u) => {
+            header: '',
+            className: 'text-right',
+            cell: (u) => {
               const next = u.status === 'ACTIVE' ? 'SUSPENDED' : 'ACTIVE';
               const label = next === 'ACTIVE' ? 'Activate' : 'Suspend';
-              return <FormDialog destructive={next === 'SUSPENDED'} title={`${label} customer?`} description={u.email} submit={label} trigger={<Button size="sm" variant="outline">{label}</Button>} request={() => ({ path: `/users/customers/${u.id}/status`, method: 'PATCH', body: { status: next } })} />;
+              return (
+                <FormDialog
+                  destructive={next === 'SUSPENDED'}
+                  title={`${label} customer?`}
+                  description={u.email}
+                  submit={label}
+                  trigger={
+                    <Button size="sm" variant="outline">
+                      {label}
+                    </Button>
+                  }
+                  request={() => ({
+                    path: `/users/customers/${u.id}/status`,
+                    method: 'PATCH',
+                    body: { status: next },
+                  })}
+                />
+              );
             },
           },
         ]}

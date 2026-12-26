@@ -28,7 +28,11 @@ export function GuestGuard({ children }: { children: ReactNode }) {
   const { data: user, isPending } = useGetMe();
 
   useEffect(() => {
-    if (user) router.replace(dashboardForRole(user.role));
+    if (!user) return;
+    // "Buy now" remembers the checkout page before sending a guest to sign in
+    const next = sessionStorage.getItem('after-login');
+    sessionStorage.removeItem('after-login');
+    router.replace(next && user.role === 'CUSTOMER' ? next : dashboardForRole(user.role));
   }, [user, router]);
 
   if (isPending || user) return <Loading />;

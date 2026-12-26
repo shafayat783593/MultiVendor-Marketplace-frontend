@@ -28,7 +28,7 @@ export function Footer({ className }: FooterProps) {
                 <UserIcon className="h-5 w-5" aria-hidden="true" />
               </div>
               <span className="text-2xl font-extrabold tracking-tight text-foreground">
-                Stream Electronics
+                ZappMart Electronics
               </span>
             </div>
             <p className="max-w-xs text-sm font-medium leading-relaxed text-muted-foreground">
@@ -50,8 +50,8 @@ export function Footer({ className }: FooterProps) {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <a href="mailto:support@streamelectronics.com" className="hover:text-foreground transition-colors">
-                  support@streamelectronics.com
+                <a href="mailto:support@ZappMartelectronics.com" className="hover:text-foreground transition-colors">
+                  support@ZappMartelectronics.com
                 </a>
               </li>
               <li className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export function Footer({ className }: FooterProps) {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div className="flex items-center gap-3">
               <p className="text-sm text-muted-foreground">
-                &copy; {year} Stream Electronics. All rights reserved.
+                &copy; {year} ZappMart Electronics. All rights reserved.
               </p>
             </div>
 

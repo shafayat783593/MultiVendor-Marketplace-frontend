@@ -36,7 +36,7 @@ export function LoadingScreen() {
       <div className="flex items-center gap-3 mb-6">
         <Package className="h-8 w-8 text-accent" aria-hidden="true" />
         <span className="text-xl font-bold text-foreground tracking-tight">
-          Stream Electronics
+          ZappMart Electronics
         </span>
       </div>
       {!prefersReducedMotion && (

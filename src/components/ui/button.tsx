@@ -15,15 +15,32 @@ const buttonVariants = cva(
         ghost: 'hover:bg-muted',
         highlight: 'bg-highlight text-[#231703] shadow-sm hover:brightness-105',
       },
-      size: { default: 'h-10 px-4', sm: 'h-8 px-3 text-xs', lg: 'h-12 px-7 text-base', icon: 'size-10' },
+      size: {
+        default: 'h-10 px-4',
+        sm: 'h-8 px-3 text-xs',
+        lg: 'h-12 px-7 text-base',
+        icon: 'size-10',
+      },
     },
     defaultVariants: { variant: 'default', size: 'default' },
   },
 );
 
-export function Button({ className, variant, size, asChild, ...props }: React.ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
+export function Button({
+  className,
+  variant,
+  size,
+  asChild,
+  ...props
+}: React.ComponentProps<'button'> & VariantProps<typeof buttonVariants> & { asChild?: boolean }) {
   const Comp = asChild ? Slot : 'button';
-  return <Comp className={cn(buttonVariants({ variant, size }), className)} {...(asChild ? {} : { type: 'button' as const })} {...props} />;
+  return (
+    <Comp
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...(asChild ? {} : { type: 'button' as const })}
+      {...props}
+    />
+  );
 }
 
 export { buttonVariants };

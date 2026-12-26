@@ -43,7 +43,7 @@ export function TopBar({ className }: TopBarProps) {
               </button>
             </>
           ) : (
-            <span className="text-white/95">Welcome to Stream Electronics Store</span>
+            <span className="text-white/95">Welcome to ZappMart Electronics Store</span>
           )}
         </div>
 

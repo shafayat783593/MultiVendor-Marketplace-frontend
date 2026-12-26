@@ -32,10 +32,7 @@ export class ApiError extends Error {
 }
 
 /** Extract a human-readable message from an error or backend body. */
-export function getApiErrorMessage(
-  error: unknown,
-  fallback = 'Something went wrong',
-): string {
+export function getApiErrorMessage(error: unknown, fallback = 'Something went wrong'): string {
   if (error instanceof ApiError && error.message) {
     return error.message;
   }
@@ -66,7 +63,10 @@ let refreshing: Promise<boolean> | null = null;
 
 /** Parallel 401s share one refresh call. */
 function refreshSession() {
-  refreshing ??= fetch(`${baseURL}/api/v1/auth/refresh-token`, { method: 'POST', credentials: 'include' })
+  refreshing ??= fetch(`${baseURL}/api/v1/auth/refresh-token`, {
+    method: 'POST',
+    credentials: 'include',
+  })
     .then((res) => res.ok)
     .catch(() => false)
     .finally(() => {
@@ -79,7 +79,12 @@ function refreshSession() {
 export async function uploadFiles(files: File[], folder: string) {
   const body = new FormData();
   for (const file of files) body.append('files', file);
-  const send = () => fetch(`${baseURL}/api/v1/uploads?folder=${folder}`, { method: 'POST', body, credentials: 'include' });
+  const send = () =>
+    fetch(`${baseURL}/api/v1/uploads?folder=${folder}`, {
+      method: 'POST',
+      body,
+      credentials: 'include',
+    });
   let res = await send();
   if (res.status === 401 && (await refreshSession())) res = await send();
   const json = await res.json().catch(() => null);
@@ -89,10 +94,7 @@ export async function uploadFiles(files: File[], folder: string) {
 
 export const API_BASE = baseURL;
 
-export async function apiFetch<T>(
-  endpoint: string,
-  options: ApiFetchOptions = {},
-): Promise<T> {
+export async function apiFetch<T>(endpoint: string, options: ApiFetchOptions = {}): Promise<T> {
   const { query, body, headers: extraHeaders, method } = options;
 
   let url = `${baseURL}${endpoint}`;
@@ -127,7 +129,11 @@ export async function apiFetch<T>(
   try {
     res = await send();
     // The access token lives 15 minutes: renew it once and replay the request.
-    if (res.status === 401 && !NO_REFRESH.some((path) => endpoint.endsWith(path)) && (await refreshSession())) {
+    if (
+      res.status === 401 &&
+      !NO_REFRESH.some((path) => endpoint.endsWith(path)) &&
+      (await refreshSession())
+    ) {
       res = await send();
     }
   } catch (cause) {

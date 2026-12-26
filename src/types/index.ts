@@ -89,6 +89,7 @@ export interface Product {
   status: string;
   createdAt: string;
   updatedAt: string;
+  features?: string[];
   compareAtPriceBdt?: number | string | null;
   imageUrl?: string | null;
   rating?: number;
@@ -138,20 +139,10 @@ export interface Cart {
 // Orders & Seller sub-orders
 // ============================================================================
 
-export type OrderStatus =
-  | 'PENDING'
-  | 'PARTIALLY_FULFILLED'
-  | 'FULFILLED'
-  | 'CANCELLED'
-  | 'EXPIRED';
+export type OrderStatus = 'PENDING' | 'PARTIALLY_FULFILLED' | 'FULFILLED' | 'CANCELLED' | 'EXPIRED';
 
 export type SellerOrderStatus =
-  | 'PENDING'
-  | 'CONFIRMED'
-  | 'PROCESSING'
-  | 'SHIPPED'
-  | 'DELIVERED'
-  | 'CANCELLED';
+  'PENDING' | 'CONFIRMED' | 'PROCESSING' | 'SHIPPED' | 'DELIVERED' | 'CANCELLED';
 
 export type PaymentMethod = 'COD' | 'ONLINE_GATEWAY';
 export type PaymentStatus = 'PENDING' | 'PAID' | 'FAILED' | 'EXPIRED';
