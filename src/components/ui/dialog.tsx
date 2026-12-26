@@ -27,6 +27,14 @@ export const DialogDescription = ({
   />
 );
 
+export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...props} />;
+}
+
+export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...props} />;
+}
+
 const overlay = 'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm';
 
 export function DialogContent({
