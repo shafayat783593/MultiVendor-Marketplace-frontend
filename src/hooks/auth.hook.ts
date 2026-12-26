@@ -1,17 +1,10 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
-import {
-  getMe,
-  login as loginRequest,
-  logout as logoutRequest,
-  register as registerRequest,
-} from '../api/auth.api';
+import { getMe, logout as logoutRequest } from '../api/auth.api';
 import { getApiErrorMessage } from '../lib/apiClient';
-import { dashboardForRole } from '../lib/roleGuard';
-import type { LoginRequest, RegisterRequest, User } from '../types/index';
+import type { User } from '../types/index';
 
 /** Query key for the current user. */
 export const ME_QUERY_KEY = ['auth', 'me'] as const;
@@ -38,76 +31,23 @@ export function useGetMe() {
   });
 }
 
-/** Login mutation — shows a sonner toast and redirects by role. */
-export function useLogin() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (req: LoginRequest) => {
-      const res = await loginRequest(req);
-      return res.data;
-    },
-    onSuccess: (_data, _vars, _ctx) => {
-      queryClient.clear();
-      router.replace('/');
-    },
-    onError: (error) => {
-      toast.error(getApiErrorMessage(error, 'Login failed'));
-    },
-  });
-}
-
-/** Register mutation — shows a sonner toast and redirects to home. */
-export function useRegister() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async (req: RegisterRequest) => {
-      const res = await registerRequest(req);
-      return res.data;
-    },
-    onSuccess: () => {
-      queryClient.clear();
-      router.replace('/');
-    },
-    onError: (error) => {
-      toast.error(getApiErrorMessage(error, 'Registration failed'));
-    },
-  });
-}
-
-/** Logout mutation — clears the query cache and sends the user to /login. */
-export function useLogout() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationFn: async () => {
-      const res = await logoutRequest();
-      return res;
-    },
-    onSuccess: () => {
-      queryClient.clear();
-      router.replace('/login');
-    },
-    onError: (error) => {
-      // Even if the server call fails, drop the local session.
-      queryClient.clear();
-      toast.error(getApiErrorMessage(error, 'Signed out locally'));
-      router.replace('/login');
-    },
-  });
-}
-
 /**
- * Full login flow used by the login form: mutate, then redirect by role.
- * Returns the role home so the caller can reset the form immediately.
+ * The one logout used everywhere. Cookies are HttpOnly, so only the server can
+ * remove them: if that call fails we say so instead of pretending.
+ * The full page load drops every cached query and component state.
  */
-export async function performLogin(req: LoginRequest): Promise<string> {
-  const res = await loginRequest(req);
-  return dashboardForRole(res.data?.user?.role);
+export function useLogout() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: logoutRequest,
+    onSuccess: () => {
+      client.clear();
+      localStorage.removeItem('stream_user');
+      localStorage.removeItem('stream_cart');
+      window.location.replace('/login');
+    },
+    onError: (error) => toast.error(getApiErrorMessage(error, 'Could not log out. Try again.')),
+  });
 }
 
 export type { User };

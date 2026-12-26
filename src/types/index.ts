@@ -89,7 +89,11 @@ export interface Product {
   status: string;
   createdAt: string;
   updatedAt: string;
-  availableStock: number;
+  compareAtPriceBdt?: number | string | null;
+  imageUrl?: string | null;
+  rating?: number;
+  reviewCount?: number;
+  availableStock?: number;
   seller?: SellerSummary | null;
   category?: Category | null;
   inventory?: Inventory | null;

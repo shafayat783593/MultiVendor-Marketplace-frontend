@@ -1,10 +1,16 @@
-export default function Page() {
+import { BarChart3, CreditCard, RotateCcw, Truck } from 'lucide-react';
+import { PageHero } from '@/components/site/page-hero';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-4 px-4 py-10">
-      <h1 className="text-3xl font-bold">Our services</h1>
-      <p className="rounded-2xl border border-border bg-card p-5">Multi-seller checkout with cash on delivery or online payment.</p>
-      <p className="rounded-2xl border border-border bg-card p-5">Separate tracking for each seller, and returns within 7 days of delivery.</p>
-      <p className="rounded-2xl border border-border bg-card p-5">Seller tools for products, stock, suppliers and orders.</p>
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6">
+      <PageHero eyebrow="Services" title="What you get on Stream">For shoppers and for sellers.</PageHero>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {([[CreditCard, 'Flexible payment', 'Cash on delivery, bKash or SSLCommerz. A failed payment can be retried within 30 minutes.'], [Truck, 'Multi-seller delivery', 'One order can include several sellers, each with its own status and tracking.'], [RotateCcw, 'Returns', 'Request a return within 7 days of delivery.'], [BarChart3, 'Seller tools', 'Products, inventory, suppliers, shipments and sales analytics.']] as const).map(([Icon, title, text]) => (
+          <Card key={title}><CardHeader><Icon className="mb-3 size-7 text-primary" /><CardTitle>{title}</CardTitle></CardHeader><CardContent className="text-sm text-muted-foreground">{text}</CardContent></Card>
+        ))}
+      </div>
     </div>
   );
 }

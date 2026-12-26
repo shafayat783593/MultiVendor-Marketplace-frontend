@@ -1,12 +1,10 @@
-'use client';
-
 import RoleGuard from '@/components/auth/role-guard';
-import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { DashboardShell } from '@/components/dashboard/shell';
 
-export default function CustomerLayout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <RoleGuard roles={['CUSTOMER']}>
-      <DashboardShell role="CUSTOMER">{children}</DashboardShell>
+      <DashboardShell area="customer">{children}</DashboardShell>
     </RoleGuard>
   );
 }
