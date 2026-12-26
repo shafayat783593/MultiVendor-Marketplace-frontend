@@ -22,6 +22,19 @@ export default function RoleGuard({ children, roles }: { children: ReactNode; ro
   return <>{children}</>;
 }
 
+/** Any signed-in user. Guests go to /login. */
+export function AuthGuard({ children }: { children: ReactNode }) {
+  const router = useRouter();
+  const { data: user, isPending } = useGetMe();
+
+  useEffect(() => {
+    if (!isPending && !user) router.replace('/login');
+  }, [isPending, user, router]);
+
+  if (!user) return <Loading />;
+  return <>{children}</>;
+}
+
 /** /login and /register bounce people who already have a session. */
 export function GuestGuard({ children }: { children: ReactNode }) {
   const router = useRouter();

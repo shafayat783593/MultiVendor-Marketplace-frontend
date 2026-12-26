@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Mail, ArrowRight } from 'lucide-react';
-import { useToast } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,7 +14,6 @@ interface NewsletterSignupProps {
 export function NewsletterSignup({ className }: NewsletterSignupProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
-  const { toast } = useToast();
 
   const isValidEmail = (value: string) =>
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useGetMe } from '@/hooks/auth.hook';
 import { useMarketStore } from '@/hooks/useMarketStore';
-import { useToast } from '@/components/ui/sonner';
+import { toast } from 'sonner';
 import { dashboardForRole } from '@/lib/roleGuard';
 import {
   Search,
@@ -32,7 +32,6 @@ export function Header({ className }: HeaderProps) {
   const { data: me } = useGetMe();
   const isLoggedIn = Boolean(me);
   const user = me ? { name: me.fullName } : null;
-  const { toast } = useToast();
   const profileHref = dashboardForRole(me?.role);
   const [searchQuery, setSearchQuery] = useState(searchParams.get('search') ?? '');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
