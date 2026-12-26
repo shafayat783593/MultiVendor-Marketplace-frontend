@@ -11,7 +11,12 @@ export default function Wishlist() {
   return (
     <>
       <PageHeader title="Wishlist" description="Saved on this device." />
-      <ProductGrid items={(data?.data ?? []).filter((p) => wishlist.has(p.id))} loading={isPending} empty="Nothing saved yet. Tap the heart on a product." className="lg:grid-cols-3" />
+      <ProductGrid
+        items={(data?.data ?? []).filter((p) => wishlist.has(p.id))}
+        loading={isPending}
+        empty="Nothing saved yet. Tap the heart on a product."
+        className="lg:grid-cols-3"
+      />
     </>
   );
 }

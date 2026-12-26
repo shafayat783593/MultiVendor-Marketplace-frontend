@@ -2,7 +2,7 @@
 
 import { useCallback, useSyncExternalStore } from 'react';
 
-const KEY = 'stream_wishlist';
+const KEY = 'ZappMart_wishlist';
 const EVENT = 'wishlist';
 const EMPTY = '[]';
 

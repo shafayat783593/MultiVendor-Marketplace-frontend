@@ -22,9 +22,7 @@ export default function RootError({
         <p className="max-w-md text-sm text-muted-foreground">
           {error?.message || 'An unexpected error occurred while rendering this page.'}
         </p>
-        {error?.digest && (
-          <p className="text-xs text-muted-foreground/70">Ref: {error.digest}</p>
-        )}
+        {error?.digest && <p className="text-xs text-muted-foreground/70">Ref: {error.digest}</p>}
       </div>
       <div className="flex gap-2">
         <Button onClick={reset} variant="outline">

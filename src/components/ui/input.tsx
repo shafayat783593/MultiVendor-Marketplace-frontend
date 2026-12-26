@@ -5,7 +5,16 @@ const field =
   'w-full rounded-lg border border-input bg-card px-3 text-sm shadow-xs outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/25 disabled:opacity-60 aria-invalid:border-destructive';
 
 export function Input({ className, ...props }: React.ComponentProps<'input'>) {
-  return <input className={cn(field, 'h-10 file:mr-3 file:border-0 file:bg-transparent file:py-2 file:text-sm file:font-medium', className)} {...props} />;
+  return (
+    <input
+      className={cn(
+        field,
+        'h-10 file:mr-3 file:border-0 file:bg-transparent file:py-2 file:text-sm file:font-medium',
+        className,
+      )}
+      {...props}
+    />
+  );
 }
 
 export function Textarea({ className, ...props }: React.ComponentProps<'textarea'>) {

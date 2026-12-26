@@ -158,7 +158,7 @@ export function Sidebar({ role, className }: SidebarProps) {
         </span>
         <span className="flex min-w-0 flex-col leading-tight">
           <span className="truncate text-[14px] font-semibold tracking-tight text-foreground">
-            Stream Electronics
+            ZappMart Electronics
           </span>
           <span className="truncate text-[11px] text-muted-foreground">
             {meta.scope}

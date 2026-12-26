@@ -10,7 +10,9 @@ export default function PaymentSuccess() {
         <CheckCircle2 className="mx-auto size-14 text-success" />
         <h1 className="text-2xl font-bold">Payment received</h1>
         <p className="text-sm text-muted-foreground">The sellers can now confirm your order.</p>
-        <Button asChild><Link href="/customer/orders">View my orders</Link></Button>
+        <Button asChild>
+          <Link href="/customer/orders">View my orders</Link>
+        </Button>
       </Card>
     </div>
   );

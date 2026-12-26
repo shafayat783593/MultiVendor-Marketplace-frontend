@@ -8,7 +8,7 @@ export function Logo() {
         <Zap className="size-5 fill-current" />
       </span>
       <span className="text-lg font-bold tracking-tight">
-        Stream<span className="text-highlight">.</span>
+        ZappMart<span className="text-highlight">.</span>
       </span>
     </Link>
   );
