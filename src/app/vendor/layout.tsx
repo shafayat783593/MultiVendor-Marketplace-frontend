@@ -1,12 +1,10 @@
-'use client';
-
 import RoleGuard from '@/components/auth/role-guard';
-import { DashboardShell } from '@/components/dashboard/dashboard-shell';
+import { DashboardShell } from '@/components/dashboard/shell';
 
-export default function VendorLayout({ children }: { children: React.ReactNode }) {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <RoleGuard roles={['VENDOR']}>
-      <DashboardShell role="VENDOR">{children}</DashboardShell>
+      <DashboardShell area="vendor">{children}</DashboardShell>
     </RoleGuard>
   );
 }

@@ -1,70 +1,90 @@
 'use client';
 
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
-import { apiFetch, getApiErrorMessage } from '@/lib/apiClient';
+import Link from 'next/link';
+import { FormDialog } from '@/components/dashboard/form-dialog';
+import { PayButtons } from '@/components/dashboard/pay-buttons';
+import { PageHeader } from '@/components/dashboard/widgets';
+import { StatusBadge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input, Textarea } from '@/components/ui/input';
+import { Field } from '@/components/ui/label';
+import { Skeleton } from '@/components/ui/skeleton';
+import { type Any, type Page, useData } from '@/lib/api';
+import { formatDate, formatMoney } from '@/lib/formatMoney';
 
-// biome-ignore lint/suspicious/noExplicitAny: API response
-type Any = any;
 const STEPS = ['PENDING', 'CONFIRMED', 'PROCESSING', 'SHIPPED', 'DELIVERED'];
 
-export default function OrdersPage() {
-  const client = useQueryClient();
-  const orders = useQuery({ queryKey: ['my-orders'], queryFn: () => apiFetch<Any>('/api/v1/orders') });
-  const returns = useQuery({ queryKey: ['my-returns'], queryFn: () => apiFetch<Any>('/api/v1/return-requests') });
-  const act = useMutation({
-    mutationFn: (v: { path: string; body: object }) => apiFetch(v.path, { method: 'POST', body: v.body }),
-    onSuccess: () => { toast.success('Request sent'); client.invalidateQueries(); },
-    onError: (e) => toast.error(getApiErrorMessage(e)),
-  });
-  const list: Any[] = orders.data?.data?.data ?? [];
-
+function Progress({ status }: { status: string }) {
+  const at = STEPS.indexOf(status);
+  if (at < 0) return null;
   return (
-    <div className="space-y-5">
-      <h1 className="text-2xl font-bold">My orders</h1>
-      <a href="/customer/become-seller" className="text-sm text-primary underline">Want to sell here? Apply as a seller</a>
-      {!list.length && <p className="text-muted-foreground">{orders.isLoading ? 'Loading…' : 'No orders yet.'}</p>}
-      {list.map((o) => (
-        <section key={o.id} className="space-y-4 rounded-xl border border-border bg-card p-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-semibold">{o.orderNumber}, BDT {o.totalBdt}</p>
-            {o.status === 'PENDING' && o.sellerOrders.every((s: Any) => ['PENDING', 'CONFIRMED'].includes(s.status)) && (
-              <button type="button" className="text-sm text-destructive underline" onClick={() => act.mutate({ path: `/api/v1/orders/${o.id}/cancel`, body: {} })}>Cancel order</button>
-            )}
-          </div>
-          {o.sellerOrders.map((s: Any) => (
-            <div key={s.id} className="space-y-2 border-t border-border pt-3 text-sm">
-              <p className="font-medium">{s.seller?.businessName}: {s.status}</p>
-              <div className="flex gap-1" aria-hidden>
-                {STEPS.map((step, n) => <span key={step} className={`h-1.5 flex-1 rounded ${n <= STEPS.indexOf(s.status) ? 'bg-primary' : 'bg-muted'}`} />)}
-              </div>
-              {s.shipment && <p className="text-muted-foreground">{s.shipment.carrierName} {s.shipment.trackingReference} ({s.shipment.status})</p>}
-              {s.items.map((i: Any) => {
-                const request = returns.data?.data?.data?.find((r: Any) => r.orderItemId === i.id);
-                return (
-                  <div key={i.id} className="flex flex-wrap items-center justify-between gap-2">
-                    <span>{i.productNameSnapshot} × {i.quantity}</span>
-                    {request && <span>Return: {request.status}</span>}
-                    {!request && s.status === 'DELIVERED' && (
-                      <form
-                        className="flex gap-2"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          const reason = String(new FormData(e.currentTarget).get('reason'));
-                          act.mutate({ path: '/api/v1/return-requests', body: { sellerOrderId: s.id, orderItemId: i.id, quantity: i.quantity, reason } });
-                        }}
-                      >
-                        <input name="reason" required minLength={5} placeholder="Why are you returning it?" aria-label="Return reason" className="rounded-md border border-border bg-background px-2 py-1" />
-                        <button type="submit" className="rounded-md border border-border px-3">Request return</button>
-                      </form>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-        </section>
+    <ol className="grid grid-cols-5 gap-1" aria-label={`Status: ${status}`}>
+      {STEPS.map((s, i) => (
+        <li key={s}>
+          <div className={`h-1.5 rounded-full ${i <= at ? 'bg-primary' : 'bg-muted'}`} />
+          <span className={`hidden text-[10px] sm:block ${i <= at ? 'font-medium' : 'text-muted-foreground'}`}>{s.toLowerCase()}</span>
+        </li>
       ))}
-    </div>
+    </ol>
+  );
+}
+
+export default function Orders() {
+  const { data, isPending, isError } = useData<Page>('/orders', { limit: 100 });
+  const returns = useData<Page>('/return-requests', { limit: 100 });
+  return (
+    <>
+      <PageHeader title="My orders" />
+      {isPending && [1, 2, 3].map((n) => <Skeleton key={n} className="h-48 rounded-2xl" />)}
+      {isError && <p className="text-sm text-destructive">Could not load orders.</p>}
+      {data?.data.length === 0 && <Card className="space-y-3 p-10 text-center"><p className="text-muted-foreground">No orders yet.</p><Button asChild><Link href="/shop">Browse products</Link></Button></Card>}
+      {data?.data.map((o) => {
+        const unpaid = o.paymentMethod === 'ONLINE_GATEWAY' && o.paymentStatus !== 'PAID' && o.status !== 'CANCELLED';
+        const cancellable = o.status !== 'CANCELLED' && o.sellerOrders?.every((s: Any) => s.status === 'PENDING' || s.status === 'CONFIRMED');
+        return (
+          <Card key={o.id} className="overflow-hidden">
+            <div className="flex flex-wrap items-center gap-3 border-b border-border bg-muted/40 p-4">
+              <div><p className="font-semibold">{o.orderNumber}</p><p className="text-xs text-muted-foreground">{formatDate(o.createdAt)} · {o.paymentMethod === 'COD' ? 'Cash on delivery' : 'Online'}</p></div>
+              <StatusBadge status={o.status} />
+              <StatusBadge status={o.paymentStatus} />
+              <p className="ml-auto text-lg font-bold">{formatMoney(o.totalBdt)}</p>
+            </div>
+            <div className="space-y-5 p-4">
+              {o.sellerOrders?.map((s: Any) => (
+                <div key={s.id} className="space-y-3">
+                  <p className="text-sm font-semibold">{s.seller?.businessName}</p>
+                  <Progress status={s.status} />
+                  {s.shipment && <p className="text-xs text-muted-foreground">{s.shipment.carrierName} · tracking {s.shipment.trackingReference}</p>}
+                  {s.items?.map((i: Any) => {
+                    const request = returns.data?.data.find((r) => r.orderItemId === i.id);
+                    return (
+                      <div key={i.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                        <Link href={`/products/${i.productId}`} className="hover:text-primary">{i.productNameSnapshot} × {i.quantity}</Link>
+                        <span className="flex items-center gap-2">
+                          {formatMoney(i.lineTotalBdt)}
+                          {request ? <StatusBadge status={request.status} /> : s.status === 'DELIVERED' && (
+                            <FormDialog title="Request a return" description={i.productNameSnapshot} submit="Send request" success="Return requested" trigger={<Button size="sm" variant="ghost">Return</Button>} request={(v) => ({ path: '/return-requests', body: { sellerOrderId: s.id, orderItemId: i.id, quantity: Number(v.quantity), reason: v.reason } })}>
+                              <Field label="Quantity"><Input name="quantity" type="number" min={1} max={i.quantity} defaultValue={1} required /></Field>
+                              <Field label="Reason"><Textarea name="reason" minLength={5} required rows={3} /></Field>
+                            </FormDialog>
+                          )}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+              {(unpaid || cancellable) && (
+                <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-4">
+                  {unpaid && <PayButtons orderId={o.id} />}
+                  {cancellable && <FormDialog destructive title="Cancel this order?" description={o.orderNumber} submit="Cancel order" success="Order cancelled" trigger={<Button size="sm" variant="outline">Cancel order</Button>} request={() => ({ path: `/orders/${o.id}/cancel` })} />}
+                </div>
+              )}
+            </div>
+          </Card>
+        );
+      })}
+    </>
   );
 }

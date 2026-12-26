@@ -60,6 +60,35 @@ export function getApiErrorStatus(error: unknown): number | undefined {
   return err?.status ?? err?.response?.status;
 }
 
+const NO_REFRESH = ['/auth/login', '/auth/register', '/auth/logout', '/auth/refresh-token'];
+
+let refreshing: Promise<boolean> | null = null;
+
+/** Parallel 401s share one refresh call. */
+function refreshSession() {
+  refreshing ??= fetch(`${baseURL}/api/v1/auth/refresh-token`, { method: 'POST', credentials: 'include' })
+    .then((res) => res.ok)
+    .catch(() => false)
+    .finally(() => {
+      refreshing = null;
+    });
+  return refreshing;
+}
+
+/** Upload files to Cloudinary through the API. */
+export async function uploadFiles(files: File[], folder: string) {
+  const body = new FormData();
+  for (const file of files) body.append('files', file);
+  const send = () => fetch(`${baseURL}/api/v1/uploads?folder=${folder}`, { method: 'POST', body, credentials: 'include' });
+  let res = await send();
+  if (res.status === 401 && (await refreshSession())) res = await send();
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new ApiError(json?.message ?? 'Upload failed', res.status);
+  return json.data as { url: string; publicId: string; name: string }[];
+}
+
+export const API_BASE = baseURL;
+
 export async function apiFetch<T>(
   endpoint: string,
   options: ApiFetchOptions = {},
@@ -82,9 +111,8 @@ export async function apiFetch<T>(
 
   const isGet = !method || method === 'GET';
 
-  let res: Response;
-  try {
-    res = await fetch(url, {
+  const send = () =>
+    fetch(url, {
       method: isGet ? 'GET' : method,
       headers: {
         'Content-Type': 'application/json',
@@ -92,9 +120,16 @@ export async function apiFetch<T>(
       },
       ...(!isGet && body !== undefined ? { body: JSON.stringify(body) } : {}),
       credentials: 'include',
-      // Always fetch fresh data for catalog pages.
       cache: 'no-store',
     });
+
+  let res: Response;
+  try {
+    res = await send();
+    // The access token lives 15 minutes: renew it once and replay the request.
+    if (res.status === 401 && !NO_REFRESH.some((path) => endpoint.endsWith(path)) && (await refreshSession())) {
+      res = await send();
+    }
   } catch (cause) {
     throw new ApiError(
       cause instanceof Error && /fetch failed|network/i.test(cause.message)
