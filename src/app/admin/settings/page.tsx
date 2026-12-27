@@ -1,21 +1,24 @@
 'use client';
 
-import { Plus } from 'lucide-react';
+import { Loader2, Plus } from 'lucide-react';
 import { DataTable } from '@/components/dashboard/data-table';
 import { FormDialog } from '@/components/dashboard/form-dialog';
 import { PageHeader } from '@/components/dashboard/widgets';
-import RoleGuard from '@/components/auth/role-guard';
 import { StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
-import { type Page, useData } from '@/lib/api';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useGetMe } from '@/hooks/auth.hook';
+import { formValues, type Page, type SiteSettings, useChange, useData } from '@/lib/api';
 
 function Admins() {
   const { data, isPending, isError } = useData<Page>('/users/admins');
   return (
     <>
-      <PageHeader title="Administrators">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-semibold">Administrators</h2>
         <FormDialog
           title="Add admin"
           success="Admin created"
@@ -43,7 +46,7 @@ function Admins() {
             />
           </Field>
         </FormDialog>
-      </PageHeader>
+      </div>
       <DataTable
         loading={isPending}
         error={isError}
@@ -80,10 +83,72 @@ function Admins() {
   );
 }
 
-export default function Settings() {
+function ContactDetails() {
+  const { data, isPending, isError } = useData<SiteSettings | null>('/storefront/settings');
+  const change = useChange();
   return (
-    <RoleGuard roles={['SUPER_ADMIN']}>
-      <Admins />
-    </RoleGuard>
+    <Card>
+      <CardHeader>
+        <CardTitle>Contact details</CardTitle>
+        <p className="text-sm text-muted-foreground">
+          Shown on the public contact page. Leave a field empty to hide it.
+        </p>
+      </CardHeader>
+      <CardContent>
+        {isPending && <Skeleton className="h-40" />}
+        {isError && (
+          <p className="text-sm text-muted-foreground">Could not load data. Please refresh.</p>
+        )}
+        {data !== undefined && (
+          <form
+            className="grid gap-4 sm:grid-cols-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const empty = { supportEmail: '', supportPhone: '', address: '' };
+              change.mutate({
+                path: '/storefront/settings',
+                method: 'PUT',
+                body: { ...empty, ...formValues(e.currentTarget) },
+                success: 'Settings saved',
+              });
+            }}
+          >
+            <Field label="Support email">
+              <Input name="supportEmail" type="email" defaultValue={data?.supportEmail} />
+            </Field>
+            <Field label="Support phone">
+              <Input
+                name="supportPhone"
+                type="tel"
+                maxLength={30}
+                defaultValue={data?.supportPhone}
+              />
+            </Field>
+            <div className="sm:col-span-2">
+              <Field label="Address">
+                <Input name="address" maxLength={200} defaultValue={data?.address} />
+              </Field>
+            </div>
+            <div className="sm:col-span-2">
+              <Button type="submit" disabled={change.isPending}>
+                {change.isPending && <Loader2 className="animate-spin" />}
+                Save
+              </Button>
+            </div>
+          </form>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function Settings() {
+  const { data: user } = useGetMe();
+  return (
+    <>
+      <PageHeader title="Settings" description="Site details and administrator access." />
+      <ContactDetails />
+      {user?.role === 'SUPER_ADMIN' && <Admins />}
+    </>
   );
 }

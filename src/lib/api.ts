@@ -10,6 +10,13 @@ export interface Page {
   meta?: { total?: number; totalPages: number };
 }
 
+/** Contact details an admin saves in Settings; empty means hidden. */
+export interface SiteSettings {
+  supportEmail: string;
+  supportPhone: string;
+  address: string;
+}
+
 /** Every endpoint answers { success, data }. This returns `data`. */
 export const get = async <T = Any>(
   path: string,

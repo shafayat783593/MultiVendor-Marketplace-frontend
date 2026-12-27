@@ -48,8 +48,10 @@ const toneFor: Record<string, keyof typeof tones> = {
   LOW: 'danger',
 };
 
+export const statusLabel = (status: string) =>
+  status.charAt(0) + status.slice(1).toLowerCase().replaceAll('_', ' ');
+
 export function StatusBadge({ status }: { status?: string | null }) {
   if (!status) return <span className="text-muted-foreground">-</span>;
-  const label = status.charAt(0) + status.slice(1).toLowerCase().replaceAll('_', ' ');
-  return <Badge tone={toneFor[status] ?? 'neutral'}>{label}</Badge>;
+  return <Badge tone={toneFor[status] ?? 'neutral'}>{statusLabel(status)}</Badge>;
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { StatusBadge } from '@/components/ui/badge';
+import { StatusBadge, statusLabel } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { NativeSelect } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
@@ -28,7 +28,7 @@ export function Returns() {
         description={
           vendor
             ? 'Review and process customer return requests.'
-            : 'Return requests across all sellers.'
+            : 'Moderate return requests across all sellers.'
         }
       />
       <DataTable
@@ -61,49 +61,47 @@ export function Returns() {
               ]),
           { header: 'Reason', className: 'max-w-64 whitespace-normal', cell: (r) => r.reason },
           { header: 'Status', cell: (r) => <StatusBadge status={r.status} /> },
-          ...(vendor
-            ? [
-                {
-                  header: '',
-                  className: 'text-right',
-                  cell: (r: { id: string; status: string }) =>
-                    NEXT[r.status] && (
-                      <FormDialog
-                        title="Update return"
-                        trigger={
-                          <Button size="sm" variant="outline">
-                            Update
-                          </Button>
-                        }
-                        request={(v) => ({
-                          path: `/return-requests/${r.id}/status`,
-                          method: 'PATCH',
-                          body: {
-                            status: v.status,
-                            ...(v.isResellable ? { isResellable: v.isResellable === 'yes' } : {}),
-                          },
-                        })}
-                      >
-                        <Field label="New status">
-                          <NativeSelect name="status">
-                            {NEXT[r.status]?.map((s) => (
-                              <option key={s}>{s}</option>
-                            ))}
-                          </NativeSelect>
-                        </Field>
-                        {r.status !== 'REQUESTED' && (
-                          <Field label="Can the item be resold?">
-                            <NativeSelect name="isResellable">
-                              <option value="yes">Yes, return to stock</option>
-                              <option value="no">No, damaged</option>
-                            </NativeSelect>
-                          </Field>
-                        )}
-                      </FormDialog>
-                    ),
-                },
-              ]
-            : []),
+          {
+            header: '',
+            className: 'text-right',
+            cell: (r) =>
+              NEXT[r.status] && (
+                <FormDialog
+                  title="Update return"
+                  trigger={
+                    <Button size="sm" variant="outline">
+                      Update
+                    </Button>
+                  }
+                  request={(v) => ({
+                    path: `/return-requests/${r.id}/status`,
+                    method: 'PATCH',
+                    body: {
+                      status: v.status,
+                      ...(v.isResellable ? { isResellable: v.isResellable === 'yes' } : {}),
+                    },
+                  })}
+                >
+                  <Field label="New status">
+                    <NativeSelect name="status">
+                      {NEXT[r.status]?.map((s) => (
+                        <option key={s} value={s}>
+                          {statusLabel(s)}
+                        </option>
+                      ))}
+                    </NativeSelect>
+                  </Field>
+                  {r.status !== 'REQUESTED' && (
+                    <Field label="Can the item be resold?">
+                      <NativeSelect name="isResellable">
+                        <option value="yes">Yes, return to stock</option>
+                        <option value="no">No, damaged</option>
+                      </NativeSelect>
+                    </Field>
+                  )}
+                </FormDialog>
+              ),
+          },
         ]}
       />
     </>

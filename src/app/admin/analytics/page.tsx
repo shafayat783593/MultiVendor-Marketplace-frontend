@@ -1,1 +1,1 @@
-export { AdminOverview as default } from '@/components/dashboard/overview';
+export { AdminAnalytics as default } from '@/components/dashboard/overview';
