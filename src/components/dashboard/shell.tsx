@@ -64,7 +64,7 @@ const NAV: Record<'customer' | 'vendor' | 'admin', Item[]> = {
     ['Categories', '/admin/categories', Tags],
     ['Home hero', '/admin/hero', Sparkles],
     ['Analytics', '/admin/analytics', BarChart3],
-    ['Admins', '/admin/settings', Settings],
+    ['Settings', '/admin/settings', Settings],
   ],
 };
 
@@ -79,9 +79,7 @@ export function DashboardShell({
   const [open, setOpen] = useState(false);
   const { data: user } = useGetMe();
   const logout = useLogout();
-  const items = NAV[area].filter(
-    ([, href]) => href !== '/admin/settings' || user?.role === 'SUPER_ADMIN',
-  );
+  const items = NAV[area];
   const current = items.find(([, href]) => href === pathname)?.[0] ?? 'Dashboard';
 
   const sidebar = (

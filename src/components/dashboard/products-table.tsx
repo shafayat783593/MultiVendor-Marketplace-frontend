@@ -14,7 +14,7 @@ import { formatMoney } from '@/lib/formatMoney';
 import { stockOf } from '@/lib/product';
 import { DataTable } from './data-table';
 import { FormDialog } from './form-dialog';
-import { PageHeader } from './widgets';
+import { PageHeader, StatusFilter } from './widgets';
 
 const STATUSES = ['DRAFT', 'ACTIVE', 'INACTIVE'];
 
@@ -231,7 +231,11 @@ export function VendorProducts() {
 }
 
 export function AdminProducts() {
-  const { data, isPending, isError } = useData<Page>('/products/all', { limit: 100 });
+  const [status, setStatus] = useState('');
+  const { data, isPending, isError } = useData<Page>('/products/all', {
+    limit: 100,
+    status: status || undefined,
+  });
   return (
     <>
       <PageHeader title="Products" description="Moderate every listing." />
@@ -240,6 +244,10 @@ export function AdminProducts() {
         error={isError}
         rows={data?.data}
         searchText={(p) => `${p.name} ${p.sku} ${p.seller?.businessName} ${p.status}`}
+        empty="No products found."
+        toolbar={
+          <StatusFilter value={status} onChange={setStatus} options={[...STATUSES, 'ARCHIVED']} />
+        }
         columns={[
           { header: 'Product', cell: productCell },
           { header: 'Seller', cell: (p) => p.seller?.businessName },
@@ -260,10 +268,12 @@ export function AdminProducts() {
                 request={(v) => ({ path: `/products/${p.id}/moderate`, method: 'PATCH', body: v })}
               >
                 <Field label="Status">
-                  <NativeSelect name="status" defaultValue={p.status}>
-                    {STATUSES.map((s) => (
-                      <option key={s}>{s}</option>
-                    ))}
+                  <NativeSelect
+                    name="status"
+                    defaultValue={p.status === 'ACTIVE' ? 'ACTIVE' : 'INACTIVE'}
+                  >
+                    <option value="ACTIVE">Active: shown in the shop</option>
+                    <option value="INACTIVE">Inactive: hidden from the shop</option>
                   </NativeSelect>
                 </Field>
               </FormDialog>

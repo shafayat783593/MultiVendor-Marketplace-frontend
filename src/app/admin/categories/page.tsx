@@ -23,7 +23,7 @@ function Fields({ c }: { c?: Any }) {
         <Input name="name" required minLength={2} defaultValue={c?.name} />
       </Field>
       <Field label="Slug" hint="Lowercase letters, numbers and dashes">
-        <Input name="slug" required pattern="[a-z0-9-]+" defaultValue={c?.slug} />
+        <Input name="slug" required pattern="[a-z0-9\-]+" defaultValue={c?.slug} />
       </Field>
       <Field label="Visibility">
         <NativeSelect name="isActive" defaultValue={String(c?.isActive ?? true)}>

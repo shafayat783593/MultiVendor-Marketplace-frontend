@@ -1,6 +1,7 @@
 'use client';
 
 import { Eye } from 'lucide-react';
+import { useState } from 'react';
 import { StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,10 +14,14 @@ import {
 import { type Any, type Page, useData } from '@/lib/api';
 import { formatDate, formatMoney } from '@/lib/formatMoney';
 import { DataTable } from './data-table';
-import { PageHeader } from './widgets';
+import { PageHeader, StatusFilter } from './widgets';
 
 export function AdminOrders() {
-  const { data, isPending, isError } = useData<Page>('/orders', { limit: 100 });
+  const [status, setStatus] = useState('');
+  const { data, isPending, isError } = useData<Page>('/orders', {
+    limit: 100,
+    status: status || undefined,
+  });
   return (
     <>
       <PageHeader title="Orders" description="Every order on the marketplace (latest 100)." />
@@ -26,6 +31,14 @@ export function AdminOrders() {
         rows={data?.data}
         searchText={(o) =>
           `${o.orderNumber} ${o.customer?.fullName} ${o.status} ${o.paymentStatus}`
+        }
+        empty="No orders found."
+        toolbar={
+          <StatusFilter
+            value={status}
+            onChange={setStatus}
+            options={['PENDING', 'PARTIALLY_FULFILLED', 'FULFILLED', 'CANCELLED', 'EXPIRED']}
+          />
         }
         columns={[
           {
