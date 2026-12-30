@@ -1,8 +1,8 @@
 'use client';
 
+import { ChevronDown, Globe, MapPin, Truck } from 'lucide-react';
 import { useState } from 'react';
 import { useMarketStore } from '@/hooks/useMarketStore';
-import { MapPin, Truck, Globe, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface TopBarProps {
@@ -22,7 +22,7 @@ export function TopBar({ className }: TopBarProps) {
     <div
       className={cn(
         'relative w-full bg-gradient-to-r from-[#1f237a] via-primary to-[#6a6fe0] text-white shadow-sm',
-        className,
+        className
       )}
     >
       <div className="absolute inset-x-0 bottom-0 h-px bg-white/20" />
@@ -73,7 +73,10 @@ export function TopBar({ className }: TopBarProps) {
             >
               <Globe className="h-3.5 w-3.5" aria-hidden="true" />
               <span>EN</span>
-              <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', langOpen && 'rotate-180')} aria-hidden="true" />
+              <ChevronDown
+                className={cn('h-3.5 w-3.5 transition-transform', langOpen && 'rotate-180')}
+                aria-hidden="true"
+              />
             </button>
             {langOpen && (
               <div className="absolute right-0 top-full z-50 mt-2 w-28 rounded-lg border border-border bg-popover py-1 text-popover-foreground shadow-lg">

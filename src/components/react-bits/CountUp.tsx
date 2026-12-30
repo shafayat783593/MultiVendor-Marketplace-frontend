@@ -2,6 +2,7 @@
 
 import { animate, cubicBezier, useInView } from 'framer-motion';
 import {
+  type CSSProperties,
   useCallback,
   useEffect,
   useId,
@@ -9,7 +10,6 @@ import {
   useMemo,
   useRef,
   useState,
-  type CSSProperties,
 } from 'react';
 
 type Easing = 'easeOut' | 'linear' | 'expo' | 'spring';
@@ -99,7 +99,7 @@ const makeSpring = (overshoot: number) => {
 const EASINGS: Record<Easing, (t: number) => number> = {
   linear: (t) => t,
   easeOut: cubicBezier(0.33, 1, 0.68, 1),
-  expo: (t) => (t >= 1 ? 1 : (1 - Math.pow(2, -10 * t)) / (1 - Math.pow(2, -10))),
+  expo: (t) => (t >= 1 ? 1 : (1 - 2 ** (-10 * t)) / (1 - 2 ** -10)),
   spring: makeSpring(0.06),
 };
 
@@ -117,7 +117,7 @@ const scaleFor = (
   value: number,
   compact: boolean,
   decimals: number | undefined,
-  places: number,
+  places: number
 ) => {
   if (!compact) return { size: 1, label: '', digits: places };
   const [size, label] = unitFor(value);
@@ -145,7 +145,7 @@ const buildRoll = (
     decimals,
     places,
     separator,
-  }: { compact: boolean; decimals: number | undefined; places: number; separator: string },
+  }: { compact: boolean; decimals: number | undefined; places: number; separator: string }
 ): Roll => {
   const { size, label, digits } = scaleFor(b, compact, decimals, places);
   const pa = splitNumber(a, digits, size, decimals);
@@ -187,7 +187,7 @@ const buildRoll = (
       ? Math.max(1, 3 - rank)
       : Math.min(
           Math.floor(Math.abs(b - a) / (size * 10 ** (column.place + 1))),
-          Math.max(0, 3 - rank),
+          Math.max(0, 3 - rank)
         );
     column.delta = base + (up ? 10 : -10) * turns;
   });
@@ -238,7 +238,7 @@ export default function CountUp({
       const body = `${parts.negative ? '-' : ''}${group(parts.int, separator)}${parts.frac ? `.${parts.frac}` : ''}`;
       return `${prefix}${body}${label}${suffix}`;
     },
-    [compact, decimals, places, separator, prefix, suffix],
+    [compact, decimals, places, separator, prefix, suffix]
   );
 
   const model = useMemo(() => {
@@ -313,7 +313,7 @@ export default function CountUp({
           ease:
             live.easing === 'spring'
               ? makeSpring(
-                  Math.min(0.12, Math.max(0.01, 0.35 / Math.max(1, Math.abs(column.delta)))),
+                  Math.min(0.12, Math.max(0.01, 0.35 / Math.max(1, Math.abs(column.delta))))
                 )
               : ease,
           base: Math.floor(column.from),
@@ -327,7 +327,7 @@ export default function CountUp({
           (slot): slot is Mark & { node: HTMLSpanElement } =>
             'char' in slot &&
             !!slot.node &&
-            (!!slot.enter || !!slot.leave || slot.follow !== undefined),
+            (!!slot.enter || !!slot.leave || slot.follow !== undefined)
         )
         .map((slot) => ({ ...slot, width: slot.node.scrollWidth }));
 
@@ -335,7 +335,7 @@ export default function CountUp({
         node: HTMLSpanElement | null | undefined,
         width: number,
         presence: number,
-        settled: boolean,
+        settled: boolean
       ) => {
         if (!node) return;
         node.style.width = settled ? '' : `${(presence * width).toFixed(2)}px`;
@@ -438,7 +438,7 @@ export default function CountUp({
     setPlay((previous) =>
       mode === 'roll'
         ? { id: (previous?.id || 0) + 1, from: valueRef.current, to: valueRef.current, spin: true }
-        : { id: (previous?.id || 0) + 1, from: startValue, to: endValue, spin: false },
+        : { id: (previous?.id || 0) + 1, from: startValue, to: endValue, spin: false }
     );
   };
 

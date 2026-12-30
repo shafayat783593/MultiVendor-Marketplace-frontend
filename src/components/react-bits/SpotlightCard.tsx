@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useRef } from 'react';
 
 export type SpotlightShape = 'circle' | 'beam';
 
@@ -211,7 +212,7 @@ const SpotlightCard = ({
         ty = pointer.y - rect.top;
         const gap = Math.hypot(
           Math.max(0, -tx, tx - rect.width),
-          Math.max(0, -ty, ty - rect.height),
+          Math.max(0, -ty, ty - rect.height)
         );
         if (gap === 0) target = 1;
         else if (s.proximity > 0) target = Math.max(0, 1 - gap / s.proximity) ** 2;

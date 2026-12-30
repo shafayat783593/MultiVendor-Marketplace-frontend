@@ -1,11 +1,11 @@
 'use client';
 
 import { CircleDollarSign, ClipboardList, Package, Store, Truck, Users } from 'lucide-react';
+import { StatusBadge } from '@/components/ui/badge';
 import { type Any, useData } from '@/lib/api';
 import { formatMoney } from '@/lib/formatMoney';
 import { DataTable } from './data-table';
 import { BarList, PageHeader, Stats } from './widgets';
-import { StatusBadge } from '@/components/ui/badge';
 
 const breakdown = (value: Any) =>
   Array.isArray(value)

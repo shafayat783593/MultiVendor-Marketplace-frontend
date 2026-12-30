@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const field =
@@ -10,7 +10,7 @@ export function Input({ className, ...props }: React.ComponentProps<'input'>) {
       className={cn(
         field,
         'h-10 file:mr-3 file:border-0 file:bg-transparent file:py-2 file:text-sm file:font-medium',
-        className,
+        className
       )}
       {...props}
     />

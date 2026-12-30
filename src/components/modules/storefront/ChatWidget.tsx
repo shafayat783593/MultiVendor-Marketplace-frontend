@@ -14,7 +14,11 @@ export function ChatWidget() {
     setMessages((m) => [...m, question, '']);
     const show = (text: string) => setMessages((m) => [...m.slice(0, -1), text]);
     try {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ''}/api/v1/ai/chat`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, sessionId: session.current }) });
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL ?? ''}/api/v1/ai/chat`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, sessionId: session.current }),
+      });
       if (!res.ok || !res.body) throw new Error();
       const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
       let text = '';
@@ -37,7 +41,12 @@ export function ChatWidget() {
             <p className="text-muted-foreground">Ask me whether a product is available.</p>
             {messages.map((m, i) => (
               // biome-ignore lint/suspicious/noArrayIndexKey: messages only append
-              <p key={i} className={`w-fit max-w-[85%] whitespace-pre-wrap rounded-xl px-3 py-2 ${i % 2 ? 'bg-muted' : 'ml-auto bg-primary text-primary-foreground'}`}>{m || 'â€¦'}</p>
+              <p
+                key={i}
+                className={`w-fit max-w-[85%] whitespace-pre-wrap rounded-xl px-3 py-2 ${i % 2 ? 'bg-muted' : 'ml-auto bg-primary text-primary-foreground'}`}
+              >
+                {m || 'â€¦'}
+              </p>
             ))}
           </div>
           <form
@@ -50,13 +59,31 @@ export function ChatWidget() {
               input.value = '';
             }}
           >
-            <input name="q" maxLength={500} aria-label="Your question" placeholder="Type your question" className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm" />
-            <button type="submit" disabled={busy} className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">Send</button>
+            <input
+              name="q"
+              maxLength={500}
+              aria-label="Your question"
+              placeholder="Type your question"
+              className="min-w-0 flex-1 rounded-lg border border-border bg-background px-3 text-sm"
+            />
+            <button
+              type="submit"
+              disabled={busy}
+              className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground"
+            >
+              Send
+            </button>
           </form>
         </div>
       )}
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground shadow-lg">{open ? 'Close' : 'Ask us'}</button>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="rounded-full bg-primary px-5 py-3 font-bold text-primary-foreground shadow-lg"
+      >
+        {open ? 'Close' : 'Ask us'}
+      </button>
     </div>
   );
 }
-

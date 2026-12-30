@@ -177,3 +177,66 @@ export interface SellerOrder {
   createdAt: string;
   updatedAt: string;
 }
+
+// ============================================================================
+// Vendor
+// ============================================================================
+export type VendorStatus = 'APPROVED' | 'PENDING' | 'REJECTED' | 'SUSPENDED';
+
+export interface VendorProfileData {
+  id: string;
+  userId: string;
+  businessName: string;
+  tradeLicenseNo: string | null;
+  phone: string;
+  email: string;
+  address: string | null;
+  ownerName: string | null;
+  businessType: string | null;
+  description: string | null;
+  logoUrl: string | null;
+  bannerUrl: string | null;
+  nidNumber: string | null;
+  nidDocumentUrl: string | null;
+  tradeLicenseDocUrl: string | null;
+  tinNumber: string | null;
+  district: string | null;
+  postalCode: string | null;
+  website: string | null;
+  productCategories: string[];
+  yearsInBusiness: number | null;
+  bankName: string | null;
+  bankAccountName: string | null;
+  bankAccountNumber: string | null;
+  bankBranch: string | null;
+  bkashNumber: string | null;
+  status: VendorStatus | string;
+  reviewedById: string | null;
+  reviewedAt: string | null;
+  rejectionReason: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// export interface VendorProfileData {
+//   id?: string;
+//   businessName?: string | null;
+//   ownerName?: string | null;
+//   businessType?: string | null;
+//   description?: string | null;
+//   email?: string | null;
+//   phone?: string | null;
+//   website?: string | null;
+//   address?: string | null;
+//   district?: string | null;
+//   postalCode?: string | null;
+//   logoUrl?: string | null;
+//   bannerUrl?: string | null;
+//   bankName?: string | null;
+//   bankAccountName?: string | null;
+//   bankAccountNumber?: string | null;
+//   bankBranch?: string | null;
+//   bkashNumber?: string | null;
+//   status?: string | null;
+//   rejectionReason?: string | null;
+// }

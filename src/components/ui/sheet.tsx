@@ -1,7 +1,7 @@
 'use client';
 
-import * as React from 'react';
 import * as SheetPrimitive from '@radix-ui/react-dialog';
+import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const Sheet = SheetPrimitive.Root;
@@ -18,7 +18,7 @@ const SheetContent = React.forwardRef<
       ref={ref}
       className={cn(
         'fixed left-0 top-0 z-50 h-full w-full max-w-md flex-1 flex-col bg-background',
-        className,
+        className
       )}
       {...props}
     >
@@ -29,51 +29,33 @@ const SheetContent = React.forwardRef<
 ));
 SheetContent.displayName = SheetPrimitive.Content.displayName;
 
-const SheetHeader = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn('flex flex-col space-y-1.5 p-6', className)}
-    {...props}
-  />
+const SheetHeader = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+  <div className={cn('flex flex-col space-y-1.5 p-6', className)} {...props} />
 );
 SheetHeader.displayName = 'SheetHeader';
 
-const SheetTitle = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLHeadingElement>) => (
-  <h2
-    className={cn('text-xl font-semibold', className)}
-    {...props}
-  />
+const SheetTitle = ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
+  <h2 className={cn('text-xl font-semibold', className)} {...props} />
 );
 SheetTitle.displayName = 'SheetTitle';
 
-const SheetDescription = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLParagraphElement>) => (
+const SheetDescription = ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
   <p className={cn('text-sm text-muted-foreground', className)} {...props} />
 );
 SheetDescription.displayName = 'SheetDescription';
 
-const SheetContentInner = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
+const SheetContentInner = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div className={cn('p-6 pt-0', className)} {...props} />
 );
 SheetContentInner.displayName = 'SheetContent';
 
 export {
   Sheet,
-  SheetTrigger,
   SheetClose,
   SheetContent,
+  SheetContentInner as SheetBody,
+  SheetDescription,
   SheetHeader,
   SheetTitle,
-  SheetDescription,
-  SheetContentInner as SheetBody,
+  SheetTrigger,
 };

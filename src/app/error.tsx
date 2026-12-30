@@ -1,7 +1,7 @@
 'use client';
 
+import { AlertTriangle, Home, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
-import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 /** Root error.tsx — catches unexpected render/runtime errors. */

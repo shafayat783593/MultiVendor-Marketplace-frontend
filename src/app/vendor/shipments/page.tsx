@@ -14,7 +14,7 @@ export default function Shipments() {
   const { data, isPending, isError } = useData<Page>('/shipments', { limit: 100 });
   const orders = useData<Page>('/seller-orders', { limit: 100 });
   const open = (orders.data?.data ?? []).filter(
-    (o) => ['CONFIRMED', 'PROCESSING', 'SHIPPED'].includes(o.status) && !o.shipment,
+    (o) => ['CONFIRMED', 'PROCESSING', 'SHIPPED'].includes(o.status) && !o.shipment
   );
   return (
     <>

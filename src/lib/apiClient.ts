@@ -141,7 +141,7 @@ export async function apiFetch<T>(endpoint: string, options: ApiFetchOptions = {
       cause instanceof Error && /fetch failed|network/i.test(cause.message)
         ? 'Network error — please check your connection'
         : 'Failed to reach the server',
-      0,
+      0
     );
   }
 

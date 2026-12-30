@@ -4,6 +4,7 @@ import { SlidersHorizontal, X } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Suspense, useState } from 'react';
+import Loading from '@/app/loading';
 import { PageHero } from '@/components/site/page-hero';
 import { ProductGrid } from '@/components/site/product-card';
 import { Button } from '@/components/ui/button';
@@ -12,7 +13,6 @@ import { formValues, type Page, useData } from '@/lib/api';
 import { discountOf } from '@/lib/product';
 import { cn } from '@/lib/utils';
 import type { Category, Product } from '@/types/index';
-import Loading from '@/app/loading';
 
 function Shop() {
   const router = useRouter();
@@ -36,10 +36,10 @@ function Shop() {
   const items: Product[] = ((products.data?.data ?? []) as Product[])
     .filter(
       (p) =>
-        (!min || Number(p.priceBdt) >= Number(min)) && (!max || Number(p.priceBdt) <= Number(max)),
+        (!min || Number(p.priceBdt) >= Number(min)) && (!max || Number(p.priceBdt) <= Number(max))
     )
     .filter(
-      (p) => !discount || (discountOf(p) >= (from as number) && discountOf(p) <= (to as number)),
+      (p) => !discount || (discountOf(p) >= (from as number) && discountOf(p) <= (to as number))
     );
   if (sort === 'price_asc') items.sort((a, b) => Number(a.priceBdt) - Number(b.priceBdt));
   if (sort === 'price_desc') items.sort((a, b) => Number(b.priceBdt) - Number(a.priceBdt));
@@ -69,7 +69,7 @@ function Shop() {
         <aside
           className={cn(
             'space-y-6 rounded-2xl border border-border bg-card p-4 lg:sticky lg:top-40 lg:block',
-            !filtersOpen && 'hidden',
+            !filtersOpen && 'hidden'
           )}
         >
           <div>
@@ -85,7 +85,7 @@ function Shop() {
                   onClick={() => update({ category: c.id })}
                   className={cn(
                     'rounded-lg px-3 py-2 text-left text-sm',
-                    category === c.id ? 'bg-primary text-primary-foreground' : 'hover:bg-muted',
+                    category === c.id ? 'bg-primary text-primary-foreground' : 'hover:bg-muted'
                   )}
                 >
                   {c.name}

@@ -1,7 +1,7 @@
 import { BadgeCheck, Truck, Wallet } from 'lucide-react';
+import { GuestGuard } from '@/components/auth/role-guard';
 import { Logo } from '@/components/site/logo';
 import { ThemeToggle } from '@/components/site/theme-toggle';
-import { GuestGuard } from '@/components/auth/role-guard';
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (

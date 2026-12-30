@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play, ShieldCheck, Truck, Tag } from 'lucide-react';
+import { ArrowRight, Play, ShieldCheck, Tag, Truck } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -137,7 +137,7 @@ export function HeroSlider({ className }: HeroSliderProps) {
                   onClick={() => setIndex(i)}
                   className={cn(
                     'h-2.5 rounded-full transition-all duration-300',
-                    i === index ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70',
+                    i === index ? 'w-8 bg-white' : 'w-2.5 bg-white/40 hover:bg-white/70'
                   )}
                   aria-label={`Slide ${i + 1}`}
                 />

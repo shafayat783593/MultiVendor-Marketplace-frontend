@@ -20,7 +20,7 @@ export function Reviews({ productId }: { productId: string }) {
   const summary = useData<string | null>(
     `/ai/summary/${productId}`,
     undefined,
-    Boolean(reviews.data?.length),
+    Boolean(reviews.data?.length)
   );
   const add = useChange();
 

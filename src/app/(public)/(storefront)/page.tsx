@@ -121,7 +121,7 @@ export default function HomePage() {
             <div className="mb-7 flex flex-wrap gap-2">
               {RANGES.map(([min, max]) => {
                 const count = deals.filter(
-                  (p) => discountOf(p) >= (min as number) && discountOf(p) <= (max as number),
+                  (p) => discountOf(p) >= (min as number) && discountOf(p) <= (max as number)
                 ).length;
                 return count > 0 ? (
                   <Button key={min} asChild variant="outline" className="rounded-full">

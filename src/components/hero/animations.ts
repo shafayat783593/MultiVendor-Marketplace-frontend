@@ -21,7 +21,7 @@ export function swapShoes(oldShoe: HTMLElement, newShoe: HTMLElement, direction:
       { opacity: 1, transform: 'none' },
       { opacity: 0, transform: `translateX(${-direction * 34}%) rotate(${-direction * 7}deg)` },
     ],
-    { duration: 380, easing: EASE.inOut },
+    { duration: 380, easing: EASE.inOut }
   );
   return newShoe.animate(
     [
@@ -29,7 +29,7 @@ export function swapShoes(oldShoe: HTMLElement, newShoe: HTMLElement, direction:
       { opacity: 1, transform: 'none' },
     ],
     // it waits until the old shoe is gone
-    { duration: 820, delay: 380, easing: EASE.out, fill: 'backwards' },
+    { duration: 820, delay: 380, easing: EASE.out, fill: 'backwards' }
   );
 }
 
@@ -43,7 +43,7 @@ export function playIntro(stage: HTMLElement) {
     frames: Keyframe[],
     duration: number,
     delay: number,
-    easing: string = EASE.out,
+    easing: string = EASE.out
   ) => {
     running.push(element.animate(frames, { duration, delay, easing, fill: 'backwards' }));
   };
@@ -57,7 +57,7 @@ export function playIntro(stage: HTMLElement) {
           { opacity: 1, translate: '0 0' },
         ],
         800,
-        start + i * step,
+        start + i * step
       );
     });
   };
@@ -69,7 +69,7 @@ export function playIntro(stage: HTMLElement) {
       [{ transform: 'translateY(105%)' }, { transform: 'none' }],
       1000,
       120 + i * 45,
-      EASE.outStrong,
+      EASE.outStrong
     );
   });
 
@@ -85,7 +85,7 @@ export function playIntro(stage: HTMLElement) {
       ],
       1500,
       380,
-      'cubic-bezier(.33,1,.68,1)',
+      'cubic-bezier(.33,1,.68,1)'
     );
   }
   for (const shadow of all('.shadow')) {
@@ -96,7 +96,7 @@ export function playIntro(stage: HTMLElement) {
         { opacity: 1, scale: '1 1' },
       ],
       1300,
-      520,
+      520
     );
   }
 
@@ -116,7 +116,7 @@ export function playIntro(stage: HTMLElement) {
       ],
       700,
       760 + i * 55,
-      EASE.spring,
+      EASE.spring
     );
   });
   for (const pill of all('.pill')) {
@@ -124,7 +124,7 @@ export function playIntro(stage: HTMLElement) {
       pill,
       [{ clipPath: 'inset(60% 0 0 0 round 999px)', opacity: 0 }, { opacity: 1 }],
       700,
-      980,
+      980
     );
   }
 

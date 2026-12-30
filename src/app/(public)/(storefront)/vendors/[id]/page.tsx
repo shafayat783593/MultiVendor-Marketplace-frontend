@@ -141,7 +141,7 @@ export default function VendorStorePage() {
               'rounded-full border px-4 py-1.5 text-sm',
               category === value
                 ? 'border-primary bg-primary text-primary-foreground'
-                : 'border-border hover:bg-muted',
+                : 'border-border hover:bg-muted'
             )}
           >
             {label}

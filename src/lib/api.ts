@@ -13,13 +13,13 @@ export interface Page {
 /** Every endpoint answers { success, data }. This returns `data`. */
 export const get = async <T = Any>(
   path: string,
-  query?: Record<string, string | number | undefined>,
+  query?: Record<string, string | number | undefined>
 ) => (await apiFetch<{ data: T }>(`/api/v1${path}`, { query })).data;
 
 export function useData<T = Any>(
   path: string,
   query?: Record<string, string | number | undefined>,
-  enabled = true,
+  enabled = true
 ) {
   return useQuery({ queryKey: [path, query ?? {}], queryFn: () => get<T>(path, query), enabled });
 }

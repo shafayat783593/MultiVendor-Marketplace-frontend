@@ -219,7 +219,7 @@ function slide(
   name: string,
   isNew: boolean,
   image: string,
-  bbox: Slide['bbox'],
+  bbox: Slide['bbox']
 ): Slide {
   const isSheet = image !== VOLT;
   return {

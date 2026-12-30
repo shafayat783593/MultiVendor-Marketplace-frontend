@@ -32,12 +32,7 @@ export function RatingStars({
       ))}
       {hasHalf && <StarHalf className={SIZE_CLASSES[size]} fill="currentColor" />}
       {[...Array(emptyStars)].map((_, i) => (
-        <Star
-          key={`empty-${i}`}
-          className={SIZE_CLASSES[size]}
-          fill="none"
-          stroke="currentColor"
-        />
+        <Star key={`empty-${i}`} className={SIZE_CLASSES[size]} fill="none" stroke="currentColor" />
       ))}
       {showText && (
         <span className="ml-1 text-xs text-muted-foreground">({rating.toFixed(1)})</span>

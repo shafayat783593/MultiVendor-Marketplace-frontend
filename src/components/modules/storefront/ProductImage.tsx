@@ -26,9 +26,7 @@ export function ProductImage({ src, alt, className }: ProductImageProps) {
       ) : (
         <div className="flex h-full w-full items-center justify-center rounded-lg border border-dashed border-border bg-muted/50 text-muted-foreground">
           <ImageIcon className="h-10 w-10 mx-auto opacity-50" aria-hidden="true" />
-          <p className="mt-2 text-xs text-center text-muted-foreground">
-            No image available
-          </p>
+          <p className="mt-2 text-xs text-center text-muted-foreground">No image available</p>
         </div>
       )}
     </div>

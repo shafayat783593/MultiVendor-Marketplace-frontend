@@ -1,7 +1,7 @@
 'use client';
 
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import { Percent, ArrowRight } from 'lucide-react';
+import { ArrowRight, Percent } from 'lucide-react';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 interface DiscountRange {
@@ -41,8 +41,12 @@ export function DiscountRanges({ className }: DiscountRangesProps) {
               <Percent className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">Discount Ranges</h2>
-              <p className="mt-1 text-sm font-medium text-muted-foreground">Filter products by discount slab</p>
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                Discount Ranges
+              </h2>
+              <p className="mt-1 text-sm font-medium text-muted-foreground">
+                Filter products by discount slab
+              </p>
             </div>
           </div>
           <div className="h-1 w-24 rounded-full bg-primary sm:hidden" />
@@ -69,15 +73,27 @@ export function DiscountRanges({ className }: DiscountRangesProps) {
                   'group flex flex-col items-center gap-2 rounded-2xl border-2 px-4 py-5 text-center transition-all duration-200',
                   isActive
                     ? 'border-primary bg-primary text-primary-foreground shadow-md'
-                    : 'border-border bg-background text-foreground hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md',
+                    : 'border-border bg-background text-foreground hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md'
                 )}
                 aria-pressed={isActive}
               >
                 <span className="text-lg font-extrabold tracking-tight">{range.label}</span>
-                <span className={cn('text-xs font-semibold', isActive ? 'text-primary-foreground/85' : 'text-muted-foreground')}>
+                <span
+                  className={cn(
+                    'text-xs font-semibold',
+                    isActive ? 'text-primary-foreground/85' : 'text-muted-foreground'
+                  )}
+                >
                   {range.min === 0 ? 'Up to' : `${range.min}%`}–{range.max}%
                 </span>
-                <span className={cn('mt-1 inline-flex items-center gap-1 text-[11px] font-bold', isActive ? 'text-primary-foreground' : 'text-primary opacity-0 transition-opacity group-hover:opacity-100')}>
+                <span
+                  className={cn(
+                    'mt-1 inline-flex items-center gap-1 text-[11px] font-bold',
+                    isActive
+                      ? 'text-primary-foreground'
+                      : 'text-primary opacity-0 transition-opacity group-hover:opacity-100'
+                  )}
+                >
                   Shop now <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </button>
