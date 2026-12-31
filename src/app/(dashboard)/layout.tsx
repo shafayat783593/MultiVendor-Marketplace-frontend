@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { useState, type ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import RoleGuard, { AuthGuard } from '@/components/auth/role-guard';
 import { Sidebar } from '@/components/dashboard/sidebar';
 import { Topbar } from '@/components/dashboard/topbar';
@@ -35,11 +35,7 @@ function navRoleForPath(pathname: string): string {
  * Dashboard shell: role guard + fixed sidebar + sticky topbar + main content.
  * Follows the UMS reference AuthGuard/RoleGuard + Shell pattern.
  */
-export default function DashboardLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function DashboardLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 

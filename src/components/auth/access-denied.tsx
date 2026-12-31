@@ -1,5 +1,5 @@
+import { ArrowLeft, ShieldAlert } from 'lucide-react';
 import Link from 'next/link';
-import { ShieldAlert, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 /** Shown when an authenticated user lacks the required role. */

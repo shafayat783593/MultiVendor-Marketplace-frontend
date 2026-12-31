@@ -1,10 +1,5 @@
 import { apiFetch } from '../lib/apiClient';
-import type {
-  Category,
-  Product,
-  GetCategoriesParams,
-  GetProductsParams,
-} from './types/catalog';
+import type { Category, GetCategoriesParams, GetProductsParams, Product } from './types/catalog';
 
 function toArray<T>(value: unknown): T[] {
   if (Array.isArray(value)) return value as T[];
@@ -12,7 +7,11 @@ function toArray<T>(value: unknown): T[] {
     const obj = value as Record<string, unknown>;
     if (Array.isArray(obj.data)) return obj.data as T[];
     // Some endpoints nest as { data: { data: [...] } }
-    if (obj.data && typeof obj.data === 'object' && Array.isArray((obj.data as Record<string, unknown>).data)) {
+    if (
+      obj.data &&
+      typeof obj.data === 'object' &&
+      Array.isArray((obj.data as Record<string, unknown>).data)
+    ) {
       return (obj.data as Record<string, unknown>).data as T[];
     }
   }
@@ -20,9 +19,7 @@ function toArray<T>(value: unknown): T[] {
 }
 
 /** Fetch all active categories (used by the "All Departments" dropdown). */
-export async function getCategories(
-  params: GetCategoriesParams = {},
-): Promise<Category[]> {
+export async function getCategories(params: GetCategoriesParams = {}): Promise<Category[]> {
   const data = await apiFetch<unknown>('/api/v1/categories', {
     query: { ...params, isActive: true },
   });
@@ -30,9 +27,7 @@ export async function getCategories(
 }
 
 /** Fetch active products (used by product sections). */
-export async function getProducts(
-  params: GetProductsParams = {},
-): Promise<Product[]> {
+export async function getProducts(params: GetProductsParams = {}): Promise<Product[]> {
   const data = await apiFetch<unknown>('/api/v1/products', {
     query: { status: 'ACTIVE', limit: 24, ...params },
   });

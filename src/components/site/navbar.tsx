@@ -117,7 +117,7 @@ export function Navbar() {
                   onClick={() => setOpen(false)}
                   className={cn(
                     'rounded-lg px-3 py-2.5 text-sm font-medium',
-                    pathname === href ? 'bg-accent text-accent-foreground' : 'hover:bg-muted',
+                    pathname === href ? 'bg-accent text-accent-foreground' : 'hover:bg-muted'
                   )}
                 >
                   {label}
@@ -251,7 +251,7 @@ export function Navbar() {
               'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors',
               pathname === href
                 ? 'bg-accent text-accent-foreground'
-                : 'text-muted-foreground hover:text-foreground',
+                : 'text-muted-foreground hover:text-foreground'
             )}
           >
             {label}

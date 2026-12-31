@@ -1,7 +1,7 @@
 'use client';
 
-import * as React from 'react';
 import NextLink from 'next/link';
+import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 const Link = React.forwardRef<

@@ -28,11 +28,21 @@ export const DialogDescription = ({
 );
 
 export function DialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)} {...props} />;
+  return (
+    <div
+      className={cn('flex flex-col space-y-1.5 text-center sm:text-left', className)}
+      {...props}
+    />
+  );
 }
 
 export function DialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)} {...props} />;
+  return (
+    <div
+      className={cn('flex flex-col-reverse gap-2 sm:flex-row sm:justify-end', className)}
+      {...props}
+    />
+  );
 }
 
 const overlay = 'fixed inset-0 z-50 bg-black/50 backdrop-blur-sm';
@@ -48,7 +58,7 @@ export function DialogContent({
       <DialogPrimitive.Content
         className={cn(
           'fixed top-1/2 left-1/2 z-50 grid max-h-[90svh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-4 overflow-y-auto rounded-2xl border border-border bg-popover p-6 shadow-2xl',
-          className,
+          className
         )}
         {...props}
       >
@@ -82,7 +92,7 @@ export function SheetContent({
         className={cn(
           'fixed inset-y-0 z-50 flex w-[min(24rem,88vw)] flex-col overflow-y-auto bg-popover shadow-2xl',
           side === 'right' ? 'right-0 border-l' : 'left-0 border-r',
-          className,
+          className
         )}
         {...props}
       >

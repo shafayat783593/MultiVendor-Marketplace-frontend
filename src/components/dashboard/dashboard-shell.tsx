@@ -4,13 +4,7 @@ import { useState } from 'react';
 import { Sidebar } from './sidebar';
 import { Topbar } from './topbar';
 
-export function DashboardShell({
-  role,
-  children,
-}: {
-  role: string;
-  children: React.ReactNode;
-}) {
+export function DashboardShell({ role, children }: { role: string; children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (

@@ -1,6 +1,6 @@
 'use client';
 
-import { Eye, ExternalLink } from 'lucide-react';
+import { ExternalLink, Eye } from 'lucide-react';
 import { useState } from 'react';
 import { DataTable } from '@/components/dashboard/data-table';
 import { FormDialog } from '@/components/dashboard/form-dialog';
@@ -88,7 +88,7 @@ function Detail({ s }: { s: Any }) {
                     <ExternalLink />
                   </a>
                 </Button>
-              ),
+              )
           )}
         </div>
         {s.rejectionReason && (

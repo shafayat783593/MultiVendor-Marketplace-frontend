@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useCallback, useMemo, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 const CART_KEY = 'ZappMart_cart';
 const WISHLIST_KEY = 'ZappMart_wishlist';
@@ -67,77 +67,96 @@ export function MarketStoreProvider({ children }: { children: React.ReactNode })
 
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
 
-  const addToCart = useCallback((productId: string, quantity = 1) => {
-    setCart((prev) => {
-      const next = [...prev];
-      const existing = next.find((i) => i.productId === productId);
-      if (existing) existing.quantity += quantity;
-      else next.push({ productId, quantity });
-      persist(CART_KEY, next);
-      return next;
-    });
-  }, [persist]);
+  const addToCart = useCallback(
+    (productId: string, quantity = 1) => {
+      setCart((prev) => {
+        const next = [...prev];
+        const existing = next.find((i) => i.productId === productId);
+        if (existing) existing.quantity += quantity;
+        else next.push({ productId, quantity });
+        persist(CART_KEY, next);
+        return next;
+      });
+    },
+    [persist]
+  );
 
-  const removeFromCart = useCallback((productId: string) => {
-    setCart((prev) => {
-      const next = prev.filter((i) => i.productId !== productId);
-      persist(CART_KEY, next);
-      return next;
-    });
-  }, [persist]);
+  const removeFromCart = useCallback(
+    (productId: string) => {
+      setCart((prev) => {
+        const next = prev.filter((i) => i.productId !== productId);
+        persist(CART_KEY, next);
+        return next;
+      });
+    },
+    [persist]
+  );
 
-  const setCartQuantity = useCallback((productId: string, quantity: number) => {
-    setCart((prev) => {
-      const next = prev.map((i) => (i.productId === productId ? { ...i, quantity } : i));
-      persist(CART_KEY, next);
-      return next;
-    });
-  }, [persist]);
+  const setCartQuantity = useCallback(
+    (productId: string, quantity: number) => {
+      setCart((prev) => {
+        const next = prev.map((i) => (i.productId === productId ? { ...i, quantity } : i));
+        persist(CART_KEY, next);
+        return next;
+      });
+    },
+    [persist]
+  );
 
   const clearCart = useCallback(() => {
     setCart([]);
     persist(CART_KEY, []);
   }, [persist]);
 
-  const toggleWishlist = useCallback((productId: string): boolean => {
-    const currently = wishlist.has(productId);
-    setWishlist((prev) => {
-      const next = new Set(prev);
-      if (currently) next.delete(productId);
-      else next.add(productId);
-      persist(WISHLIST_KEY, [...next]);
-      return next;
-    });
-    return !currently;
-  }, [wishlist, persist]);
+  const toggleWishlist = useCallback(
+    (productId: string): boolean => {
+      const currently = wishlist.has(productId);
+      setWishlist((prev) => {
+        const next = new Set(prev);
+        if (currently) next.delete(productId);
+        else next.add(productId);
+        persist(WISHLIST_KEY, [...next]);
+        return next;
+      });
+      return !currently;
+    },
+    [wishlist, persist]
+  );
 
   const isInWishlist = useCallback((productId: string) => wishlist.has(productId), [wishlist]);
 
-  const toggleCompare = useCallback((productId: string): boolean => {
-    const currently = compare.has(productId);
-    setCompare((prev) => {
-      const next = new Set(prev);
-      if (currently) next.delete(productId);
-      else next.add(productId);
-      persist(COMPARE_KEY, [...next]);
-      return next;
-    });
-    return !currently;
-  }, [compare, persist]);
+  const toggleCompare = useCallback(
+    (productId: string): boolean => {
+      const currently = compare.has(productId);
+      setCompare((prev) => {
+        const next = new Set(prev);
+        if (currently) next.delete(productId);
+        else next.add(productId);
+        persist(COMPARE_KEY, [...next]);
+        return next;
+      });
+      return !currently;
+    },
+    [compare, persist]
+  );
 
   const isInCompare = useCallback((productId: string) => compare.has(productId), [compare]);
 
-  const login = useCallback((u: { id: string; email: string; name: string }) => {
-    setUser(u);
-    persist('ZappMart_user', u);
-  }, [persist]);
+  const login = useCallback(
+    (u: { id: string; email: string; name: string }) => {
+      setUser(u);
+      persist('ZappMart_user', u);
+    },
+    [persist]
+  );
 
   const logout = useCallback(() => {
     setUser(null);
     localStorage.removeItem('ZappMart_user');
   }, []);
 
-  const value = useMemo(() => ({
+  const value = useMemo(
+    () => ({
       cart,
       wishlist,
       compare,
@@ -171,7 +190,7 @@ export function MarketStoreProvider({ children }: { children: React.ReactNode })
       isInCompare,
       login,
       logout,
-    ],
+    ]
   );
 
   return <MarketStoreContext.Provider value={value}>{children}</MarketStoreContext.Provider>;

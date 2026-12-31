@@ -7,10 +7,7 @@ export async function getCart(): Promise<ApiResponse<Cart>> {
 }
 
 /** POST /cart/items — add an item to the cart. */
-export async function addToCart(
-  productId: string,
-  quantity = 1,
-): Promise<ApiResponse<Cart>> {
+export async function addToCart(productId: string, quantity = 1): Promise<ApiResponse<Cart>> {
   return apiFetch<ApiResponse<Cart>>('/api/v1/cart/items', {
     method: 'POST',
     body: { productId, quantity },
@@ -20,7 +17,7 @@ export async function addToCart(
 /** PATCH /cart/items/:productId — update quantity. */
 export async function updateCartItem(
   productId: string,
-  quantity: number,
+  quantity: number
 ): Promise<ApiResponse<Cart>> {
   return apiFetch<ApiResponse<Cart>>(`/api/v1/cart/items/${productId}`, {
     method: 'PATCH',
@@ -29,9 +26,7 @@ export async function updateCartItem(
 }
 
 /** DELETE /cart/items/:productId — remove an item. */
-export async function removeCartItem(
-  productId: string,
-): Promise<ApiResponse<null>> {
+export async function removeCartItem(productId: string): Promise<ApiResponse<null>> {
   return apiFetch<ApiResponse<null>>(`/api/v1/cart/items/${productId}`, {
     method: 'DELETE',
     body: {},

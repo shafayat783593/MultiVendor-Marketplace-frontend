@@ -1,23 +1,16 @@
 'use client';
 
-import { useState } from 'react';
+import { RefreshCw as CompareIcon, Heart, Menu, Search, ShoppingCart, X } from 'lucide-react';
 import Link from 'next/link';
-import { useRouter, useSearchParams, usePathname } from 'next/navigation';
-import { useGetMe } from '@/hooks/auth.hook';
-import { useMarketStore } from '@/hooks/useMarketStore';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { useState } from 'react';
 import { toast } from 'sonner';
-import { dashboardForRole } from '@/lib/roleGuard';
-import {
-  Search,
-  ShoppingCart,
-  Heart,
-  RefreshCw as CompareIcon,
-  Menu,
-  X,
-} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { useGetMe } from '@/hooks/auth.hook';
+import { useMarketStore } from '@/hooks/useMarketStore';
+import { dashboardForRole } from '@/lib/roleGuard';
 import { cn } from '@/lib/utils';
 
 interface HeaderProps {
@@ -61,7 +54,7 @@ export function Header({ className }: HeaderProps) {
     <header
       className={cn(
         'sticky top-0 z-40 border-b-2 border-border/80 bg-background/95 shadow-sm backdrop-blur-md supports-[backdrop-blur]:bg-background/90',
-        className,
+        className
       )}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -99,7 +92,12 @@ export function Header({ className }: HeaderProps) {
           <div className="flex items-center gap-2">
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Compare products" className="h-10 w-10 rounded-full border-2 border-border hover:border-primary hover:text-primary">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Compare products"
+                  className="h-10 w-10 rounded-full border-2 border-border hover:border-primary hover:text-primary"
+                >
                   <CompareIcon className="h-[18px] w-[18px]" aria-hidden="true" />
                   <span className="sr-only">Compare</span>
                 </Button>
@@ -114,16 +112,19 @@ export function Header({ className }: HeaderProps) {
 
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Wishlist" className="h-10 w-10 rounded-full border-2 border-border hover:border-primary hover:text-primary">
+                <Button
+                  variant="outline"
+                  size="icon"
+                  aria-label="Wishlist"
+                  className="h-10 w-10 rounded-full border-2 border-border hover:border-primary hover:text-primary"
+                >
                   <Heart className="h-[18px] w-[18px]" aria-hidden="true" />
                   <span className="sr-only">Wishlist</span>
                 </Button>
               </SheetTrigger>
               <SheetContent className="p-4">
                 <h3 className="text-sm font-semibold mb-2">Wishlist</h3>
-                <p className="text-xs text-muted-foreground">
-                  Your saved favourites appear here.
-                </p>
+                <p className="text-xs text-muted-foreground">Your saved favourites appear here.</p>
               </SheetContent>
             </Sheet>
 
@@ -177,7 +178,10 @@ export function Header({ className }: HeaderProps) {
             <div className="flex items-center justify-between mb-6">
               <span className="font-semibold text-foreground">Menu</span>
               <SheetTrigger asChild>
-                <button className="text-muted-foreground hover:text-foreground" aria-label="Close menu">
+                <button
+                  className="text-muted-foreground hover:text-foreground"
+                  aria-label="Close menu"
+                >
                   <X className="h-5 w-5" aria-hidden="true" />
                 </button>
               </SheetTrigger>
@@ -200,7 +204,7 @@ export function Header({ className }: HeaderProps) {
                     'block rounded-lg px-3 py-2 text-sm font-semibold',
                     pathname === item.href
                       ? 'bg-primary/10 text-primary'
-                      : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground',
+                      : 'text-muted-foreground hover:bg-accent/50 hover:text-foreground'
                   )}
                 >
                   {item.label}

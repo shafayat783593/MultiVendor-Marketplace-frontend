@@ -64,7 +64,7 @@ function Checkout() {
     // if the gateway cannot start, the order waits in "My orders" with a retry button
     pay.mutate(
       { path: `/gateway/init/${data.id}`, body: { provider: method } },
-      { onError: () => router.push('/customer/orders') },
+      { onError: () => router.push('/customer/orders') }
     );
   });
 
@@ -189,7 +189,7 @@ function Checkout() {
                   key={id}
                   className={cn(
                     'flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm',
-                    method === id ? 'border-primary bg-accent' : 'border-border',
+                    method === id ? 'border-primary bg-accent' : 'border-border'
                   )}
                 >
                   <input

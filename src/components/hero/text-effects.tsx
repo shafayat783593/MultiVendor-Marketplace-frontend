@@ -20,7 +20,7 @@ export function SlidingText({ value }: { value: string }) {
         { transform: 'none', opacity: 1 },
         { transform: 'translateY(-100%)', opacity: 0 },
       ],
-      { duration: 260, easing: 'ease-in', fill: 'forwards' },
+      { duration: 260, easing: 'ease-in', fill: 'forwards' }
     );
     leave.onfinish = () => {
       setShown(value);
@@ -30,7 +30,7 @@ export function SlidingText({ value }: { value: string }) {
           { transform: 'translateY(100%)', opacity: 0 },
           { transform: 'none', opacity: 1 },
         ],
-        { duration: 420, easing: EASE.out },
+        { duration: 420, easing: EASE.out }
       );
     };
     return () => leave.cancel();
@@ -70,7 +70,7 @@ export function GiantName({ name }: { name: string }) {
         delay: i * 16,
         easing: EASE.in,
         fill: 'forwards',
-      }),
+      })
     );
     // a newer name cancels this swap
     let cancelled = false;

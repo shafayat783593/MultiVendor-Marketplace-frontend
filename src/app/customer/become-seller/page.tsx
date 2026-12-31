@@ -89,7 +89,7 @@ function ApplicationForm({ previous }: { previous?: Any }) {
             <p
               className={cn(
                 'mt-1.5 text-xs',
-                i === step ? 'font-semibold' : 'text-muted-foreground',
+                i === step ? 'font-semibold' : 'text-muted-foreground'
               )}
             >
               {label}

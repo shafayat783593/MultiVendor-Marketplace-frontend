@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
 import { ChevronRight, PanelLeft, ShoppingBag, Truck } from 'lucide-react';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { getCategories } from '@/api/catalog.api';
 import type { Category } from '@/api/types/catalog';
 import { cn } from '@/lib/utils';
-import Link from 'next/link';
 
 interface NavbarProps {
   className?: string;
@@ -45,13 +45,7 @@ export function Navbar({ className }: NavbarProps) {
   }, []);
 
   return (
-    <nav
-      className={cn(
-        'border-b border-border bg-card',
-        className,
-      )}
-      aria-label="Main navigation"
-    >
+    <nav className={cn('border-b border-border bg-card', className)} aria-label="Main navigation">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-12 items-center justify-between gap-4">
           <div className="flex items-center gap-4">
@@ -63,7 +57,12 @@ export function Navbar({ className }: NavbarProps) {
             >
               <PanelLeft className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">All Departments</span>
-              <ChevronRight className={cn('h-4 w-4 transition-transform duration-200', allDepartmentsOpen && 'rotate-90')} />
+              <ChevronRight
+                className={cn(
+                  'h-4 w-4 transition-transform duration-200',
+                  allDepartmentsOpen && 'rotate-90'
+                )}
+              />
             </button>
           </div>
 
@@ -95,7 +94,11 @@ export function Navbar({ className }: NavbarProps) {
       </div>
 
       {allDepartmentsOpen && (
-        <div className="fixed inset-0 z-50" aria-hidden="true" onClick={() => setAllDepartmentsOpen(false)} />
+        <div
+          className="fixed inset-0 z-50"
+          aria-hidden="true"
+          onClick={() => setAllDepartmentsOpen(false)}
+        />
       )}
       {allDepartmentsOpen && (
         <SheetDepartmentPanel
@@ -116,18 +119,13 @@ interface SheetDepartmentPanelProps {
   loading: boolean;
 }
 
-function SheetDepartmentPanel({
-  open,
-  onClose,
-  categories,
-  loading,
-}: SheetDepartmentPanelProps) {
+function SheetDepartmentPanel({ open, onClose, categories, loading }: SheetDepartmentPanelProps) {
   return (
     <div
       className={cn(
         'fixed inset-y-0 left-0 z-50 flex w-full max-w-[360px] bg-card shadow-2xl',
         open ? 'translate-x-0' : '-translate-x-full',
-        'transition-transform duration-300 ease-in-out',
+        'transition-transform duration-300 ease-in-out'
       )}
     >
       <div className="relative flex h-full w-full flex-col border-r-2 border-border bg-card">

@@ -1,10 +1,10 @@
 'use client';
 
 import { Plus } from 'lucide-react';
+import RoleGuard from '@/components/auth/role-guard';
 import { DataTable } from '@/components/dashboard/data-table';
 import { FormDialog } from '@/components/dashboard/form-dialog';
 import { PageHeader } from '@/components/dashboard/widgets';
-import RoleGuard from '@/components/auth/role-guard';
 import { StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';

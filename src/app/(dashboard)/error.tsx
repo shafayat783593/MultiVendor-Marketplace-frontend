@@ -1,7 +1,7 @@
 'use client';
 
+import { AlertTriangle, LayoutDashboard, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
-import { AlertTriangle, RefreshCw, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 /** Dashboard error.tsx — catches errors inside dashboard routes. */
@@ -22,9 +22,7 @@ export default function DashboardError({
         <p className="max-w-md text-sm text-muted-foreground">
           {error?.message || 'This section failed to load.'}
         </p>
-        {error?.digest && (
-          <p className="text-xs text-muted-foreground/70">Ref: {error.digest}</p>
-        )}
+        {error?.digest && <p className="text-xs text-muted-foreground/70">Ref: {error.digest}</p>}
       </div>
       <div className="flex gap-2">
         <Button onClick={reset} variant="outline">

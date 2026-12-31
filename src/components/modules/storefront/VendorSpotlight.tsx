@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowRight, Star, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Star, Truck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface Vendor {
@@ -60,7 +60,9 @@ interface VendorSpotlightProps {
 export function VendorSpotlight({ className }: VendorSpotlightProps) {
   return (
     <section
-      className={['py-16 border-y border-background bg-muted/30', className].filter(Boolean).join(' ')}
+      className={['py-16 border-y border-background bg-muted/30', className]
+        .filter(Boolean)
+        .join(' ')}
       aria-label="Vendor spotlight"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -69,9 +71,7 @@ export function VendorSpotlight({ className }: VendorSpotlightProps) {
             <ShieldCheck className="h-5 w-5 text-accent" aria-hidden="true" />
             <h2 className="text-xl font-semibold text-foreground">Vendor Spotlight</h2>
           </div>
-          <p className="text-sm text-muted-foreground">
-            Approved sellers you can trust
-          </p>
+          <p className="text-sm text-muted-foreground">Approved sellers you can trust</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -84,16 +84,18 @@ export function VendorSpotlight({ className }: VendorSpotlightProps) {
                 <div className="flex items-center gap-2">
                   <div className="h-10 w-10 rounded-full border border-border bg-muted flex items-center justify-center overflow-hidden">
                     {vendor.image ? (
-                      <img src={vendor.image} alt={vendor.name} className="h-full w-full object-cover" />
+                      <img
+                        src={vendor.image}
+                        alt={vendor.name}
+                        className="h-full w-full object-cover"
+                      />
                     ) : (
                       <Star className="h-5 w-5 text-accent" aria-hidden="true" />
                     )}
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">{vendor.name}</h3>
-                    <span className="text-xs text-muted-foreground">
-                      {vendor.businessName}
-                    </span>
+                    <span className="text-xs text-muted-foreground">{vendor.businessName}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-1 text-xs">
@@ -109,12 +111,7 @@ export function VendorSpotlight({ className }: VendorSpotlightProps) {
                 <span>{vendor.products} products</span>
                 <span>Since {vendor.joined}</span>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                asChild
-                className="w-full"
-              >
+              <Button variant="outline" size="sm" asChild className="w-full">
                 <a href={`/vendor/${vendor.id}`}>Visit Store</a>
               </Button>
             </div>
@@ -123,7 +120,9 @@ export function VendorSpotlight({ className }: VendorSpotlightProps) {
 
         <div className="mt-10 flex justify-end">
           <Button variant="outline" asChild>
-            <a href="/vendors">Explore All Vendors <ArrowRight className="ml-2 h-4 w-4" /></a>
+            <a href="/vendors">
+              Explore All Vendors <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
           </Button>
         </div>
       </div>

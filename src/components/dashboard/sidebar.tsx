@@ -1,29 +1,29 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  LayoutDashboard,
-  Package,
-  ShoppingCart,
-  Heart,
-  Store,
-  Users,
   BadgeCheck,
   BarChart3,
-  Settings,
-  LogOut,
-  Truck,
-  Receipt,
-  Warehouse,
-  Home,
   FolderTree,
+  Heart,
+  Home,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Receipt,
+  Settings,
+  ShoppingCart,
+  Store,
+  Truck,
+  Users,
+  Warehouse,
 } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { logout } from '@/api/auth.api';
-import { getApiErrorMessage } from '@/lib/apiClient';
 import { ME_QUERY_KEY } from '@/hooks/auth.hook';
+import { getApiErrorMessage } from '@/lib/apiClient';
 import { cn } from '@/lib/utils';
 import type { UserRole } from '@/types/index';
 
@@ -53,9 +53,7 @@ const NAV: Record<string, NavGroup[]> = {
     },
     {
       title: 'Account',
-      items: [
-        { label: 'Profile', href: '/customer/profile', icon: Settings },
-      ],
+      items: [{ label: 'Profile', href: '/customer/profile', icon: Settings }],
     },
   ],
   VENDOR: [
@@ -143,10 +141,7 @@ export function Sidebar({ role, className }: SidebarProps) {
 
   return (
     <aside
-      className={cn(
-        'flex h-full w-64 shrink-0 flex-col border-r border-border bg-card',
-        className,
-      )}
+      className={cn('flex h-full w-64 shrink-0 flex-col border-r border-border bg-card', className)}
     >
       {/* Brand */}
       <Link
@@ -160,9 +155,7 @@ export function Sidebar({ role, className }: SidebarProps) {
           <span className="truncate text-[14px] font-semibold tracking-tight text-foreground">
             ZappMart Electronics
           </span>
-          <span className="truncate text-[11px] text-muted-foreground">
-            {meta.scope}
-          </span>
+          <span className="truncate text-[11px] text-muted-foreground">{meta.scope}</span>
         </span>
       </Link>
 
@@ -193,7 +186,7 @@ export function Sidebar({ role, className }: SidebarProps) {
                         'relative flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] transition-colors',
                         active
                           ? 'bg-accent font-medium text-accent-foreground'
-                          : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground',
+                          : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground'
                       )}
                     >
                       {active && (

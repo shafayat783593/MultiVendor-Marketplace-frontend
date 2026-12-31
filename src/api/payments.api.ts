@@ -1,9 +1,5 @@
 import { apiFetch } from '../lib/apiClient';
-import type {
-  ApiResponse,
-  PaymentMethod,
-  PaymentStatus,
-} from '../types/index';
+import type { ApiResponse, PaymentMethod, PaymentStatus } from '../types/index';
 
 interface Payment {
   id: string;
@@ -19,9 +15,7 @@ interface Payment {
 }
 
 /** GET /payments/order/:orderId — payments for an order (ownership enforced). */
-export async function getPaymentsByOrder(
-  orderId: string,
-): Promise<ApiResponse<Payment[]>> {
+export async function getPaymentsByOrder(orderId: string): Promise<ApiResponse<Payment[]>> {
   return apiFetch<ApiResponse<Payment[]>>(`/api/v1/payments/order/${orderId}`, {
     query: {},
   });

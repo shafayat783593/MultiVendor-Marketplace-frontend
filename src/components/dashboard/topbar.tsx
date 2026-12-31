@@ -1,15 +1,15 @@
 'use client';
 
-import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import { ChevronRight, Home, LogOut, Menu, Moon, Sun } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
 import { toast } from 'sonner';
 import { logout } from '@/api/auth.api';
-import { getApiErrorMessage } from '@/lib/apiClient';
 import { ME_QUERY_KEY, useGetMe } from '@/hooks/auth.hook';
+import { getApiErrorMessage } from '@/lib/apiClient';
 
 const LABELS: Record<string, string> = {
   admin: 'Administration',
@@ -135,7 +135,13 @@ export function Topbar({ onToggleSidebar }: TopbarProps) {
 
       {/* User chip */}
       <Link
-        href={role === 'VENDOR' ? '/vendor/profile' : role === 'ADMIN' || role === 'SUPER_ADMIN' ? '/admin/settings' : '/customer/profile'}
+        href={
+          role === 'VENDOR'
+            ? '/vendor/profile'
+            : role === 'ADMIN' || role === 'SUPER_ADMIN'
+              ? '/admin/settings'
+              : '/customer/profile'
+        }
         className="flex items-center gap-2 rounded-lg py-1 pr-2 pl-1 transition-colors hover:bg-accent"
       >
         <span className="grid size-7 place-items-center rounded-md bg-accent text-[11px] font-semibold text-accent-foreground">
@@ -145,9 +151,7 @@ export function Topbar({ onToggleSidebar }: TopbarProps) {
           <span className="max-w-32 truncate text-[12px] font-medium text-foreground">
             {userName}
           </span>
-          <span className="text-[11px] text-muted-foreground capitalize">
-            {role.toLowerCase()}
-          </span>
+          <span className="text-[11px] text-muted-foreground capitalize">{role.toLowerCase()}</span>
         </span>
       </Link>
 

@@ -1,12 +1,7 @@
 'use client';
 
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import Link from 'next/link';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-} from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaXTwitter, FaYoutube } from 'react-icons/fa6';
 
 interface FooterProps {
@@ -32,8 +27,8 @@ export function Footer({ className }: FooterProps) {
               </span>
             </div>
             <p className="max-w-xs text-sm font-medium leading-relaxed text-muted-foreground">
-              Bangladesh&apos;s trusted multi-vendor electronics marketplace. Genuine
-              products, approved sellers and fast delivery.
+              Bangladesh&apos;s trusted multi-vendor electronics marketplace. Genuine products,
+              approved sellers and fast delivery.
             </p>
           </div>
 
@@ -50,7 +45,10 @@ export function Footer({ className }: FooterProps) {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4" aria-hidden="true" />
-                <a href="mailto:support@ZappMartelectronics.com" className="hover:text-foreground transition-colors">
+                <a
+                  href="mailto:support@ZappMartelectronics.com"
+                  className="hover:text-foreground transition-colors"
+                >
                   support@ZappMartelectronics.com
                 </a>
               </li>
@@ -80,10 +78,7 @@ export function Footer({ className }: FooterProps) {
                 { label: 'Returns', href: '/returns' },
               ].map((item) => (
                 <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="hover:text-foreground transition-colors"
-                  >
+                  <Link href={item.href} className="hover:text-foreground transition-colors">
                     {item.label}
                   </Link>
                 </li>
@@ -104,10 +99,7 @@ export function Footer({ className }: FooterProps) {
                 { label: 'Terms of Service', href: '/terms' },
               ].map((item) => (
                 <li key={item.label}>
-                  <Link
-                    href={item.href}
-                    className="hover:text-foreground transition-colors"
-                  >
+                  <Link href={item.href} className="hover:text-foreground transition-colors">
                     {item.label}
                   </Link>
                 </li>

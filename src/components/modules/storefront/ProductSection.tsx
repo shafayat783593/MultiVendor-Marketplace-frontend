@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
 import { ChevronRight, Clock, Tag, Zap } from 'lucide-react';
+import { useState } from 'react';
+import type { Product } from '@/api/types/catalog';
 import { Button } from '@/components/ui/button';
 import { ProductCard } from './ProductCard';
-import type { Product } from '@/api/types/catalog';
 
 interface ProductSectionProps {
   title: string;
@@ -40,14 +40,21 @@ export function ProductSection({
               {icon ?? SECTION_ICONS[title] ?? <Tag className="h-5 w-5" />}
             </span>
             <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">{title}</h2>
-              {subtitle && <p className="mt-1 text-sm font-medium text-muted-foreground">{subtitle}</p>}
+              <h2 className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
+                {title}
+              </h2>
+              {subtitle && (
+                <p className="mt-1 text-sm font-medium text-muted-foreground">{subtitle}</p>
+              )}
             </div>
           </div>
           <div className="mt-4 h-1 w-24 rounded-full bg-primary" />
         </div>
         {viewAllHref && (
-          <a href={viewAllHref} className="inline-flex items-center gap-1 self-start rounded-full border-2 border-border px-4 py-2 text-sm font-bold text-foreground transition-colors hover:border-primary hover:text-primary sm:self-auto">
+          <a
+            href={viewAllHref}
+            className="inline-flex items-center gap-1 self-start rounded-full border-2 border-border px-4 py-2 text-sm font-bold text-foreground transition-colors hover:border-primary hover:text-primary sm:self-auto"
+          >
             View All <ChevronRight className="h-4 w-4" />
           </a>
         )}

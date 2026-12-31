@@ -1,7 +1,7 @@
 'use client';
 
+import { ArrowRight, Mail } from 'lucide-react';
 import { useState } from 'react';
-import { Mail, ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,8 +15,7 @@ export function NewsletterSignup({ className }: NewsletterSignupProps) {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  const isValidEmail = (value: string) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+  const isValidEmail = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +32,7 @@ export function NewsletterSignup({ className }: NewsletterSignupProps) {
     // Simulate an async subscription request.
     setTimeout(() => {
       setSubmitting(false);
-      toast.success('You\'re subscribed!', {
+      toast.success("You're subscribed!", {
         description: 'Use code WELCOME10 for 10% off your first order.',
       });
       setEmail('');
@@ -45,7 +44,9 @@ export function NewsletterSignup({ className }: NewsletterSignupProps) {
       className={[
         'relative overflow-hidden py-16 border-t border-background bg-background',
         className,
-      ].filter(Boolean).join(' ')}
+      ]
+        .filter(Boolean)
+        .join(' ')}
       aria-label="Newsletter signup"
     >
       <div className="absolute inset-0 bg-accent/5 -z-0" />
@@ -88,7 +89,9 @@ export function NewsletterSignup({ className }: NewsletterSignupProps) {
                   disabled={submitting || !isValidEmail(email)}
                   className="flex-1 sm:flex-none bg-accent text-accent-foreground hover:bg-accent/90 disabled:opacity-60"
                 >
-                  {submitting ? 'Subscribing…' : (
+                  {submitting ? (
+                    'Subscribing…'
+                  ) : (
                     <>
                       Subscribe <ArrowRight className="ml-2 h-4 w-4" />
                     </>

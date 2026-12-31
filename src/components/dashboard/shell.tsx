@@ -80,7 +80,7 @@ export function DashboardShell({
   const { data: user } = useGetMe();
   const logout = useLogout();
   const items = NAV[area].filter(
-    ([, href]) => href !== '/admin/settings' || user?.role === 'SUPER_ADMIN',
+    ([, href]) => href !== '/admin/settings' || user?.role === 'SUPER_ADMIN'
   );
   const current = items.find(([, href]) => href === pathname)?.[0] ?? 'Dashboard';
 
@@ -98,7 +98,7 @@ export function DashboardShell({
               'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors',
               pathname === href
                 ? 'bg-primary text-primary-foreground shadow-sm'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground',
+                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
             )}
           >
             <Icon className="size-4" />

@@ -2,6 +2,7 @@
 
 import { Heart, ImageOff, ShoppingBag, Star } from 'lucide-react';
 import Link from 'next/link';
+import SpotlightCard from '@/components/react-bits/SpotlightCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -10,7 +11,6 @@ import { formatMoney } from '@/lib/formatMoney';
 import { discountOf, stockOf } from '@/lib/product';
 import { cn } from '@/lib/utils';
 import type { Product } from '@/types/index';
-import SpotlightCard from '@/components/react-bits/SpotlightCard';
 import { useAddToCart, useBuyNow } from './use-add-to-cart';
 
 export function ProductImage({
