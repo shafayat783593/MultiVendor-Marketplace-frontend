@@ -3,33 +3,21 @@
 import {
   AlertCircle,
   Building2,
-  Camera,
   CreditCard,
   Globe,
   Mail,
   MapPin,
-  Pencil,
   Phone,
   RefreshCw,
   ShieldCheck,
   Store,
   Wallet,
 } from 'lucide-react';
-import { toast } from 'sonner';
 import { StatusBadge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
-import { useChange } from '@/lib/api';
-import { getApiErrorMessage, uploadFiles } from '@/lib/apiClient';
 import type { VendorProfileData } from '@/types';
-
-// interface VendorProfileCardProps {
-//   profile: VendorProfileData;
-//   onEdit?: () => void;
-//   onUpdated?: () => void;
-// }
 
 function getInitials(name?: string | null) {
   if (!name) return 'ST';
@@ -45,65 +33,6 @@ function maskAccount(acc?: string | null) {
   if (!acc) return null;
   return acc.length > 4 ? `•••• ${acc.slice(-4)}` : acc;
 }
-
-// function MediaUploadControl({
-//   field,
-//   label,
-//   className,
-//   onUploaded,
-// }: {
-//   field: 'logoUrl' | 'bannerUrl';
-//   label: string;
-//   className?: string;
-//   onUploaded?: () => void;
-// }) {
-//   const save = useChange();
-//   const [uploading, setUploading] = useState(false);
-
-//   const handleFile = async (file: File) => {
-//     setUploading(true);
-//     try {
-//       const [uploaded] = await uploadFiles([file], 'stores');
-//       if (uploaded) {
-//         save.mutate(
-//           {
-//             path: '/sellers/my-profile',
-//             method: 'PATCH',
-//             body: { [field]: uploaded.url },
-//             success: 'Picture updated',
-//           },
-//           { onSuccess: () => onUploaded?.() }
-//         );
-//       }
-//     } catch (error) {
-//       toast.error(getApiErrorMessage(error));
-//     } finally {
-//       setUploading(false);
-//     }
-//   };
-
-//   const busy = uploading || save.isPending;
-
-//   return (
-//     <label className={className}>
-//       <Input
-//         type="file"
-//         accept="image/*"
-//         className="sr-only"
-//         disabled={busy}
-//         onChange={(e) => {
-//           const file = e.target.files?.[0];
-//           if (file) void handleFile(file);
-//           e.currentTarget.value = '';
-//         }}
-//       />
-//       <span className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border/80 bg-background/90 px-2.5 py-1.5 text-xs font-medium text-foreground shadow-xs backdrop-blur-sm transition hover:bg-accent">
-//         <Camera className="size-3.5" />
-//         {busy ? 'Uploading…' : label}
-//       </span>
-//     </label>
-//   );
-// }
 
 export const VendorProfileCard = ({ profile }: { profile: VendorProfileData }) => {
   const location = [profile.address, profile.district, profile.postalCode]
@@ -125,17 +54,6 @@ export const VendorProfileCard = ({ profile }: { profile: VendorProfileData }) =
           />
         ) : null}
         <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-
-        {/* <div className="absolute top-3 left-3 flex items-center gap-2">
-                    <StatusBadge status={profile.status ?? "PENDING"} />
-                </div> */}
-
-        {/* <MediaUploadControl
-                    field="bannerUrl"
-                    label="Change banner"
-                    className="absolute right-3 bottom-3"
-                    onUploaded={onUpdated}
-                /> */}
       </div>
 
       {/* Identity Header */}
@@ -155,12 +73,6 @@ export const VendorProfileCard = ({ profile }: { profile: VendorProfileData }) =
                   getInitials(profile.businessName)
                 )}
               </div>
-              {/* <MediaUploadControl
-                                field="logoUrl"
-                                label="Logo"
-                                className="absolute -right-2 -bottom-2"
-                                onUploaded={onUpdated}
-                            /> */}
             </div>
 
             <div className="min-w-0 pb-1">
@@ -177,19 +89,6 @@ export const VendorProfileCard = ({ profile }: { profile: VendorProfileData }) =
             </div>
           </div>
           <StatusBadge status={profile.status ?? 'PENDING'} />
-
-          {/* {onEdit ? (
-                        <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={onEdit}
-                            className="w-fit gap-1.5"
-                        >
-                            <Pencil className="size-3.5" />
-                            Edit details
-                        </Button>
-                    ) : null} */}
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
